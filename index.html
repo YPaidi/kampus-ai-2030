@@ -141,7 +141,56 @@ details.act .src{display:inline-block;margin:0 0 14px 54px}
 .ul{margin:0 0 12px;padding-left:20px}.ul li{margin:4px 0}
 
 /* bingkai pendek (cth. benam dalam Google Sites): beri ruang minimum dan benarkan skrol */
-@media(max-height:520px){html,body{height:auto;overflow:auto}.app{position:relative;inset:auto;height:620px}.dock{position:absolute;top:548px;bottom:auto}.cap{display:none}}
+@media(max-height:520px){html,body{height:auto;overflow:auto}.app{position:relative;inset:auto}}
+
+/* susun atur: kapsyen di atas, dok di bawah; tiada yang menutup ilustrasi */
+.app{grid-template-rows:auto auto minmax(0,1fr) auto!important}
+.app>.cap{grid-row:2!important;position:static!important;margin:0!important;max-width:none!important;border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;padding:10px max(3vw,12px)!important;justify-self:stretch!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.app>.cap h1{font-size:clamp(17px,2.2vw,22px)}.app>.cap p{margin:0;font-size:13px}
+.app>.stage{grid-row:3!important}
+.app>.dock{grid-row:4;position:static!important;transform:none!important;left:auto;bottom:auto;justify-self:stretch;justify-content:center;max-width:none;border-radius:0;border:0;border-top:1px solid var(--line);box-shadow:none;padding:4px 4px max(4px,env(safe-area-inset-bottom))}
+@media(max-height:520px){.app{height:640px}}
+.gh{margin:24px 0 0;padding:6px 12px;border-radius:10px;background:var(--baby2);color:var(--deep);font:600 13px Sora;letter-spacing:.04em;text-transform:uppercase}
+.grp{margin:12px 0 4px}.grp .hint{margin:0 0 8px}
+
+/* jalur struktur pelan */
+.app{grid-template-rows:auto auto auto minmax(0,1fr) auto!important}
+.app>.plan{grid-row:2}.app>.cap{grid-row:3!important}.app>.stage{grid-row:4!important}.app>.dock{grid-row:5}
+.plan{padding:8px max(3vw,12px) 6px;background:var(--card);border-bottom:1px solid var(--line)}
+.pl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pl-t{font:600 13px Sora;color:var(--ink)}
+.pl-b{border:0;background:var(--deep);color:#fff;border-radius:999px;padding:5px 12px;font:700 12px Manrope;cursor:pointer;flex:none}
+.pl-row{display:flex;align-items:center;gap:8px;margin:3px 0}
+.pl-g{flex:none;width:30px;font:700 16px Sora;color:var(--deep);line-height:1}.pl-g small{display:none}
+@media(min-width:760px){.pl-g{width:150px}.pl-g small{display:inline;margin-left:8px;font:600 12px Manrope;color:var(--mute)}}
+.pl-tiles{display:flex;gap:6px;flex:1;min-width:0}
+.pl-gr{display:flex;gap:2px;flex:var(--n,1)}
+.pl-gr:nth-child(1){--n:7}.pl-gr:nth-child(2){--n:3}.pl-gr:nth-child(3){--n:4}
+.pl-row:last-of-type .pl-gr:nth-child(1){--n:5}.pl-row:last-of-type .pl-gr:nth-child(2){--n:3}.pl-row:last-of-type .pl-gr:nth-child(3){--n:2}.pl-row:last-of-type .pl-gr:nth-child(4){--n:4}
+.tile{flex:1;min-width:0;height:24px;border:0;border-radius:6px;background:var(--line);color:var(--mute);font:600 9px Sora;cursor:pointer;padding:0;display:grid;place-items:center}
+.tile b{font-weight:600}
+@media(min-width:600px){.tile{height:28px;font-size:11px}}
+.tile.on{background:var(--baby);color:#1e2a3a;box-shadow:0 0 0 2px var(--deep) inset}
+.tile.big{height:auto;min-height:52px;flex:0 0 auto;width:calc(25% - 5px);padding:6px;place-items:start;text-align:left;font-size:12px;gap:2px}
+.tile.big span{font:500 12px/1.25 Manrope}
+.pl-k{margin:5px 0 0;font-size:11.5px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.pl-k i{width:12px;height:12px;border-radius:3px;background:var(--baby);box-shadow:0 0 0 2px var(--deep) inset;flex:none}
+.flow{display:grid;grid-template-columns:1fr auto 2fr;gap:10px;align-items:stretch;margin:14px 0 8px}
+@media(max-width:600px){.flow{grid-template-columns:1fr}.flow .arr{display:none}}
+.fl{background:var(--baby2);border-radius:16px;padding:14px 16px}.fl p{margin:0}
+.arr{align-self:center;font:600 24px Sora;color:var(--deep)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nums b{display:block;font:600 24px Sora;color:var(--deep)}.nums span{font-size:13px;color:var(--mute)}
+.struct{margin:12px 0}.sg{margin:8px 0}.sgn{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}.sgt{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:600px){.tile.big{width:calc(50% - 3px)}}
+
+/* halaman boleh diskrol: ilustrasi sentiasa dipapar penuh, tidak dipotong */
+html,body{height:auto!important;overflow:auto!important}
+.app{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column;min-height:100svh;height:auto!important}
+.app>header{position:sticky;top:0}
+.app>.stage{flex:none;overflow:auto hidden;aspect-ratio:1/1;width:100%;max-width:1200px;margin:0 auto;background:var(--sky2)}
+.app>.stage svg.scene{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
+@media(max-width:760px){.app>.stage{aspect-ratio:auto;height:auto}.app>.stage svg.scene{width:880px!important;height:880px!important}}
+.app>.dock{position:sticky!important;bottom:0;margin-top:auto}.app>.cap,.app>.plan{width:100%;max-width:none!important;align-self:stretch}
 </style>
 </head>
 <body>
@@ -152,18 +201,19 @@ details.act .src{display:inline-block;margin:0 0 14px 54px}
   <button class="ib" id="snd" aria-pressed="true"></button>
   <button class="ib pri" id="lang">EN</button>
 </header>
-<main class="stage" id="stage">
-  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="scT"><title id="scT">Ilustrasi kampus universiti tahun 2030</title><g id="world"></g><g id="pins"></g></svg>
-  </main>
+<section class="plan" id="plan" aria-label="Struktur pelan"></section>
   <div class="cap"><h1 data-en="UM in 2030, after the AI plan">UM pada 2030, selepas pelan AI</h1><p data-en="An imagined Universiti Malaya once the national plan is in place. Tap a numbered point to see the target, what to do, who and how.">Gambaran Universiti Malaya setelah pelan negara dilaksanakan. Ketik titik bernombor untuk melihat sasaran, apa, siapa dan bagaimana.</p><p class="swipe" data-en="Swipe sideways to explore the whole campus.">Leret ke tepi untuk meneroka seluruh kampus.</p></div>
-</div>
-<nav class="dock" aria-label="Menu">
+<main class="stage" id="stage">
+  <svg class="scene" id="scene" viewBox="0 0 1600 1600" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="scT"><title id="scT">Ilustrasi kampus universiti tahun 2030</title><g id="world"></g><g id="pins"></g></svg>
+  </main>
+  <nav class="dock" aria-label="Menu">
   <button data-open="places"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-en="Places">Tempat</span></button>
   <button data-open="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-en="Actions">Tindakan</span></button>
   <button data-open="you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="For you">Untuk anda</span></button>
   <button data-open="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/><circle cx="12" cy="12" r="10"/></svg><span data-en="Quiz">Kuiz</span></button>
   <button data-open="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-en="About">Tentang</span></button>
 </nav>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="sheet"><div class="hd"><span id="mT"></span><button class="ib" id="close" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="bd" id="mB"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -436,6 +486,14 @@ const A=[
    s:['Kerajaan; penyelidik dan pelajar pascasiswazah UM sebagai pengguna.','Government; UM researchers and postgraduates as users.'],
    h:['Rancang projek latihan model besar dengan mengambil kira akses kepada pusat ini.','Plan large model-training projects around access to this centre.']}]}]}
 ];
+/* Struktur dokumen: I = Enjin Impak, E = Pemangkin Asas (ringkasan dengan ayat sendiri) */
+const GRP={I:{n:['Enjin Impak','Impact Engines'],d:['Enjin Impak (kod I) ialah usaha AI bersasar dalam sektor tertentu, seperti kesihatan, pertanian atau pendidikan, supaya manfaatnya dapat dilihat dan diukur. Pelan ini ada 14 enjin; I5 ialah enjin untuk pendidikan tinggi.','Impact Engines (code I) are targeted AI efforts in specific sectors, such as health, agriculture or education, so the benefits can be seen and measured. The plan has 14 engines; I5 is the one for higher education.']},
+ E:{n:['Pemangkin Asas','Foundational Enablers'],d:['Pemangkin Asas (kod E) ialah asas bersama yang menyokong semua enjin: bakat, penyelidikan, pengkomputeran dan tadbir urus. Pelan ini ada 14 pemangkin; app ini memilih enam yang paling berkaitan dengan universiti.','Foundational Enablers (code E) are the shared groundwork behind every engine: talent, research, computing and governance. The plan has 14 enablers; this app picks the six most relevant to universities.']}};
+const PIL={i5:['Enjin Impak diterajui kerajaan','Government-initiated Impact Engine'],e1:['Modal insan berdaya saing peringkat global','Globally competitive human capital'],e6:['Inovasi dan penerimagunaan dipacu pasaran','Market-driven innovation and adoption'],e10:['Infrastruktur data dan pengkomputeran','Data and compute infrastructure']};
+PIL.e2=PIL.e3=PIL.e1;PIL.e7=PIL.e6;
+A.forEach(a=>{a.g=a.code[0];a.pil=PIL[a.id]});
+const ORD=[...A].sort((x,y)=>x.g===y.g?parseInt(x.code.slice(1))-parseInt(y.code.slice(1)):(x.g==='I'?-1:1));
+const gtag=a=>`${t(GRP[a.g].n)} (${a.g})`;
 let total=0;A.forEach(a=>{let k=0;a.th.forEach(th=>th.a.forEach(x=>{x.no=++k;x.th=th;total++}))});
 
 
@@ -466,6 +524,57 @@ function person(x,y,s,o={}){const sk=o.skin||SK[0],sh=o.shirt||'#9fd3f3',pn=o.pa
 function tree(x,y,s){return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="40" ry="8" fill="var(--shadow)"/><rect x="-5" y="-60" width="10" height="60" rx="4" fill="#8a7462"/><circle cx="0" cy="-90" r="42" fill="var(--leaf2)"/><circle cx="-22" cy="-74" r="28" fill="var(--leaf)"/><circle cx="18" cy="-104" r="26" fill="var(--leaf)"/><circle cx="-10" cy="-110" r="16" fill="#ffffff" opacity=".18"/></g>`}
 function win(x,y,w,h,c,r,gap=10,cls='gl'){let s='';const cw=(w-gap*(c+1))/c,rh=(h-gap*(r+1))/r;for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<rect x="${(x+gap+j*(cw+gap)).toFixed(1)}" y="${(y+gap+i*(rh+gap)).toFixed(1)}" width="${cw.toFixed(1)}" height="${rh.toFixed(1)}" rx="3" fill="url(#${cls})"/>`;return s}
 function monitor(x,y,s=1,k=0){return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-22" y="-34" width="44" height="28" rx="3" fill="#2b3a4e"/><rect x="-19" y="-31" width="38" height="22" fill="url(#scr)"/><path d="M-15 -14 l8-6 6 4 8-9 8 5" stroke="#22679a" stroke-width="2" fill="none" opacity="${k?1:.7}"/><rect x="-3" y="-6" width="6" height="6" fill="#6f7c8d"/></g>`}
+
+/* ---------- Kampus bertingkat: satu teres bagi setiap tahap organisasi ---------- */
+const H=1600;
+/* [tengah asal, tapak asal, tengah baharu, tapak baharu, skala] */
+const TF={chancellery:[800,560,800,420,.82],research:[155,534,300,1210,.72],library:[390,540,215,930,1],lecture:[325,760,600,930,1],lab:[740,760,1035,930,1],lecturer:[1080,760,1375,930,.95],data:[1170,542,820,1210,1.05],tto:[1510,760,1200,1210,1.25],gate:[58,800,170,1470,1.1],career:[1320,760,660,1470,1.25],industry:[1435,542,1240,1470,.88]};
+const put=(k,svg)=>{const [ox,oy,nx,ny,sc]=TF[k];return `<g transform="translate(${nx} ${ny}) scale(${sc}) translate(${-ox} ${-oy})">${svg}</g>`};
+const mapXY=(k,x,y)=>{const [ox,oy,nx,ny,sc]=TF[k];return [Math.round(nx+(x-ox)*sc),Math.round(ny+(y-oy)*sc)]};
+const mapZ=(k,z)=>{const [x,y]=mapXY(k,z[0],z[1]),sc=TF[k][4];return [x,y,Math.round(z[2]*sc),Math.round(z[3]*sc)]};
+const B_research=()=>{let d='';d+=`<g><rect x="70" y="190" width="170" height="340" rx="10" fill="url(#wl)"/><rect x="90" y="210" width="130" height="300" rx="6" fill="url(#gl)" opacity=".9"/>${win(90,210,130,300,4,9,7,'gl2')}<rect x="150" y="130" width="10" height="60" style="fill:var(--roof)"/><circle cx="155" cy="128" r="10" fill="#9fd3f3" class="blink"/><path d="M110 190 h90 l-10 -24 h-70z" style="fill:var(--roof)"/><rect x="70" y="520" width="170" height="14" style="fill:var(--wall3)"/></g>`;
+return d};
+const B_library=()=>{let d='';d+=`<g><path d="M270 540 V360 Q390 300 510 360 V540Z" fill="url(#wl)"/><path d="M290 540 V372 Q390 322 490 372 V540Z" fill="url(#gl)" opacity=".95"/>`;
+ for(let r=0;r<4;r++)d+=`<rect x="300" y="${398+r*36}" width="180" height="6" style="fill:var(--wall3)"/>`+Array.from({length:14},(_,j)=>`<rect x="${304+j*12.5}" y="${380+r*36}" width="8" height="18" fill="${['#9fd3f3','#6f7c8d','#cdd3da','#22679a'][(j+r)%4]}"/>`).join('');
+ d+=`<rect x="440" y="470" width="34" height="58" rx="4" fill="#2b3a4e"/><rect x="444" y="474" width="26" height="34" fill="url(#scr)"/></g>`;
+return d};
+const B_chancellery=()=>{let d='';d+=`<g><rect x="560" y="330" width="480" height="210" fill="url(#wl)"/><rect x="560" y="320" width="480" height="18" style="fill:var(--wall2)"/><path d="M700 320 Q800 190 900 320Z" style="fill:var(--wall)"/><path d="M730 320 Q800 220 870 320Z" fill="url(#gl)" opacity=".5"/><rect x="792" y="160" width="16" height="70" style="fill:var(--wall2)"/><circle cx="800" cy="152" r="14" style="fill:var(--wall)" stroke="#9fd3f3" stroke-width="3"/>`;
+ for(let i=0;i<8;i++)d+=`<rect x="${600+i*52}" y="350" width="16" height="170" rx="4" style="fill:var(--wall)"/><rect x="${596+i*52}" y="345" width="24" height="8" style="fill:var(--wall2)"/>`;
+ d+=`<rect x="560" y="520" width="480" height="20" style="fill:var(--wall3)"/><path d="M740 540 h120 l20 20 h-160z" style="fill:var(--wall2)"/>${win(1000,350,36,150,1,4,6)}${win(566,350,30,150,1,4,6)}
+ <rect x="760" y="420" width="80" height="100" rx="40" fill="url(#gl)"/></g>`;
+ 
+ d+=person(780,560,.7,{skin:SK[0],shirt:'#ffffff',coat:'#22679a',hijab:'#cdd3da',skirt:'#3a4a60',tablet:1})+person(830,560,.7,{skin:SK[3],shirt:'#e6e8ec',coat:'#2b3a4e',glasses:1});
+return d};
+const B_data=()=>{let d='';d+=`<g><rect x="1070" y="390" width="200" height="150" rx="8" fill="url(#wl)"/><rect x="1086" y="410" width="168" height="100" rx="6" fill="#2b3a4e"/>`;
+ for(let i=0;i<6;i++){d+=`<rect x="${1094+i*27}" y="418" width="20" height="84" rx="2" fill="#3d4f66"/>`;for(let j=0;j<6;j++)d+=`<rect x="${1098+i*27}" y="${424+j*13}" width="12" height="3" fill="#9fd3f3" class="${(i+j)%3?'':'blink'}"/>`}
+ d+=`<circle cx="1110" cy="378" r="14" style="fill:var(--wall2)"/><circle cx="1150" cy="378" r="14" style="fill:var(--wall2)"/><rect x="1070" y="530" width="200" height="12" style="fill:var(--wall3)"/></g>`;
+return d};
+const B_industry=()=>{let d='';d+=`<g><rect x="1300" y="240" width="130" height="300" rx="8" fill="url(#gl)"/>${win(1300,240,130,300,3,10,6,'gl2')}<rect x="1440" y="300" width="130" height="240" rx="8" fill="url(#wl)"/>${win(1446,306,118,200,3,6,8)}<rect x="1425" y="380" width="22" height="14" style="fill:var(--wall2)"/><rect x="1300" y="528" width="270" height="14" style="fill:var(--wall3)"/></g>`;
+return d};
+const B_lecture=()=>{let d='';d+=`<g><rect x="110" y="560" width="430" height="200" rx="14" fill="url(#wl)"/><rect x="124" y="574" width="402" height="172" rx="10" style="fill:var(--int)"/>
+ <rect x="140" y="586" width="150" height="88" rx="6" fill="#2b3a4e"/><rect x="146" y="592" width="138" height="76" fill="url(#scr)"/><path d="M156 656 l22-18 18 10 24-26 22 12 30-20" stroke="#22679a" stroke-width="3" fill="none"/><circle cx="260" cy="606" r="9" fill="#22679a" opacity=".6"/>
+ <path d="M300 600 l40 -20 v60 l-40 20z" fill="url(#holo)" class="float"/>`;
+ for(let r=0;r<2;r++)d+=`<rect x="${300+r*10}" y="${690+r*30}" width="${210-r*10}" height="10" rx="3" style="fill:var(--wall3)"/>`;
+ [[330,690,SK[1],'#9fd3f3',{hijab:'#cfe6f6'}],[380,690,SK[2],'#e6e8ec',{}],[430,690,SK[0],'#22679a',{long:1}],[480,690,SK[3],'#cdd3da',{hijab:'#2b3a4e'}],[345,720,SK[4],'#6fb6e6',{}],[400,720,SK[1],'#f4f3ef',{hijab:'#9fd3f3'}],[455,720,SK[2],'#3a4a60',{glasses:1}]].forEach(([x,y,sk,sh,o])=>d+=person(x,y,.62,Object.assign({sit:1,skin:sk,shirt:sh,laptop:1},o)));
+ d+=person(232,742,.82,{skin:SK[2],shirt:'#ffffff',coat:'#3a4a60',pants:'#2b3a4e',glasses:1,tablet:1})+`</g>`;
+return d};
+const B_lab=()=>{let d='';d+=`<g><rect x="570" y="590" width="340" height="170" rx="14" fill="url(#wl)"/><rect x="584" y="604" width="312" height="142" rx="10" style="fill:var(--int)"/><rect x="600" y="612" width="280" height="22" rx="6" fill="#2b3a4e"/><text x="740" y="628" text-anchor="middle" font="700 12px Manrope" fill="#9fd3f3" style="font:700 12px Manrope">MAKMAL AI MAYA</text>`;
+ for(let r=0;r<2;r++){d+=`<rect x="596" y="${680+r*44}" width="288" height="8" rx="3" style="fill:var(--wall3)"/>`;for(let i=0;i<5;i++){d+=monitor(626+i*58,680+r*44,.8,i%2);}}
+ [[626,700,SK[0],'#9fd3f3',{hijab:'#e6e8ec'}],[742,700,SK[3],'#22679a',{}],[800,700,SK[1],'#cdd3da',{long:1}],[684,744,SK[2],'#f4f3ef',{glasses:1}],[858,744,SK[4],'#6fb6e6',{hijab:'#22679a'}]].forEach(([x,y,sk,sh,o])=>d+=person(x,y,.55,Object.assign({sit:1,skin:sk,shirt:sh},o)));
+ d+=`</g>`;
+return d};
+const B_lecturer=()=>{let d='';d+=`<g><rect x="950" y="600" width="260" height="160" rx="14" fill="url(#wl)"/><rect x="964" y="614" width="232" height="132" rx="10" style="fill:var(--int)"/><rect x="980" y="626" width="110" height="60" rx="6" fill="#2b3a4e"/><rect x="985" y="631" width="100" height="50" fill="url(#scr)"/><text x="1035" y="661" text-anchor="middle" style="font:700 11px Manrope" fill="#22679a">BOOTCAMP AI</text>`;
+ d+=person(1000,744,.66,{skin:SK[1],shirt:'#cdd3da',coat:'#6f7c8d',hijab:'#9fd3f3',skirt:'#3a4a60'})+person(1060,744,.66,{skin:SK[0],shirt:'#ffffff',coat:'#2b3a4e',glasses:1,vr:1})+person(1120,744,.66,{skin:SK[3],shirt:'#9fd3f3',coat:'#3a4a60',tablet:1})+person(1170,744,.66,{skin:SK[2],shirt:'#e6e8ec',long:1,book:'#22679a'})+`</g>`;
+return d};
+const B_career=()=>{let d='';d+=`<g><path d="M1240 760 V640 Q1320 600 1400 640 V760Z" fill="url(#wl)"/><path d="M1256 760 V650 Q1320 618 1384 650 V760Z" fill="url(#gl)" opacity=".9"/><rect x="1290" y="676" width="60" height="44" rx="4" fill="#2b3a4e"/><rect x="1294" y="680" width="52" height="36" fill="url(#scr)"/><path d="M1300 708 h10 v-8 h10 v-8 h10 v-6 h10" stroke="#22679a" stroke-width="2" fill="none"/>${person(1272,760,.62,{skin:SK[4],shirt:'#22679a',bag:'#cdd3da'})}${person(1368,760,.62,{skin:SK[1],shirt:'#f4f3ef',hijab:'#6fb6e6',skirt:'#9fd3f3',tablet:1})}</g>`;
+return d};
+const B_tto=()=>{let d='';d+=`<g><rect x="1430" y="630" width="160" height="130" rx="16" fill="url(#wl)"/><rect x="1444" y="644" width="132" height="70" rx="8" fill="url(#gl)"/><path d="M1488 676 l12-22 12 22z" fill="#22679a"/><rect x="1494" y="676" width="12" height="16" fill="#22679a"/><path d="M1486 700 q14 10 28 0" stroke="#9fd3f3" stroke-width="4" fill="none"/>${person(1470,760,.6,{skin:SK[2],shirt:'#cdd3da',coat:'#3a4a60'})}${person(1550,760,.6,{skin:SK[0],shirt:'#9fd3f3',laptop:1})}</g>`;
+return d};
+const B_gate=()=>{let d='';d+=`<g><rect x="18" y="600" width="14" height="190" style="fill:var(--wall2)"/><rect x="84" y="600" width="14" height="190" style="fill:var(--wall2)"/><path d="M18 600 Q58 560 98 600" stroke="#cdd3da" stroke-width="10" fill="none"/><circle cx="58" cy="640" r="22" fill="url(#gl)" stroke="#9fd3f3" stroke-width="3"/><path d="M36 640 h44 M58 618 v44 M42 628 q16 12 32 0 M42 652 q16-12 32 0" stroke="#22679a" stroke-width="1.5" fill="none"/>${person(58,820,.9,{skin:SK[1],shirt:'#3a4a60',coat:'#6f7c8d',suit:'#9fd3f3',glasses:1})}</g>`;
+return d};
+function terrace(y,top){return `<path d="M0 ${top} H1600 V${y} H0Z" style="fill:var(--grass)"/><path d="M0 ${y-46} Q800 ${y-62} 1600 ${y-46} V${y} H0Z" fill="url(#pl)"/><rect x="0" y="${y}" width="1600" height="22" style="fill:var(--wall2)"/><rect x="0" y="${y+22}" width="1600" height="5" style="fill:var(--wall3)"/>
+ <g style="fill:var(--wall3)">${Array.from({length:5},(_,i)=>`<rect x="${1528+i*4}" y="${y-46+i*14}" width="${56-i*8}" height="6" rx="2"/>`).join('')}</g>`}
+function lvTag(y,n){const L2=LV[n];return `<g transform="translate(24 ${y})" aria-hidden="true"><rect width="${t(L2).length*8.4+64}" height="28" rx="14" fill="#22679a"/><text x="14" y="19" style="font:700 14px Manrope;fill:#ffffff">${n} · ${esc(t(L2))}</text></g>`}
 function scene(){
  let d=`<defs>
  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
@@ -476,95 +585,64 @@ function scene(){
  <linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--wall)"/><stop offset="1" style="stop-color:var(--wall2)"/></linearGradient>
  <radialGradient id="sunG"><stop offset="0" style="stop-color:var(--sun)"/><stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/></radialGradient>
  <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--plaza2)"/><stop offset="1" style="stop-color:var(--plaza)"/></linearGradient></defs>`;
- d+=`<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1280" cy="130" r="170" fill="url(#sunG)"/><circle cx="1280" cy="130" r="46" style="fill:var(--sun)"/>`;
- d+=`<g fill="#ffffff" opacity=".7"><ellipse cx="260" cy="120" rx="90" ry="22"/><ellipse cx="310" cy="104" rx="50" ry="22"/><ellipse cx="880" cy="90" rx="110" ry="20"/><ellipse cx="930" cy="76" rx="55" ry="20"/></g>`;
- // bukit jauh dan bandar
- d+=`<path d="M0 470 Q200 400 420 450 T860 430 T1260 440 T1600 420 V560 H0Z" style="fill:var(--grass2)" opacity=".6"/>`;
- for(let i=0;i<14;i++){const x=40+i*115,h=40+((i*37)%70);d+=`<rect x="${x}" y="${470-h}" width="44" height="${h+40}" rx="4" style="fill:var(--wall3)" opacity=".45"/>`}
- // menara penyelidikan (7)
- d+=`<g><rect x="70" y="190" width="170" height="340" rx="10" fill="url(#wl)"/><rect x="90" y="210" width="130" height="300" rx="6" fill="url(#gl)" opacity=".9"/>${win(90,210,130,300,4,9,7,'gl2')}<rect x="150" y="130" width="10" height="60" style="fill:var(--roof)"/><circle cx="155" cy="128" r="10" fill="#9fd3f3" class="blink"/><path d="M110 190 h90 l-10 -24 h-70z" style="fill:var(--roof)"/><rect x="70" y="520" width="170" height="14" style="fill:var(--wall3)"/></g>`;
- // perpustakaan kaca (6)
- d+=`<g><path d="M270 540 V360 Q390 300 510 360 V540Z" fill="url(#wl)"/><path d="M290 540 V372 Q390 322 490 372 V540Z" fill="url(#gl)" opacity=".95"/>`;
- for(let r=0;r<4;r++)d+=`<rect x="300" y="${398+r*36}" width="180" height="6" style="fill:var(--wall3)"/>`+Array.from({length:14},(_,j)=>`<rect x="${304+j*12.5}" y="${380+r*36}" width="8" height="18" fill="${['#9fd3f3','#6f7c8d','#cdd3da','#22679a'][(j+r)%4]}"/>`).join('');
- d+=`<rect x="440" y="470" width="34" height="58" rx="4" fill="#2b3a4e"/><rect x="444" y="474" width="26" height="34" fill="url(#scr)"/></g>`;
- // dewan canselori (1,2)
- d+=`<g><rect x="560" y="330" width="480" height="210" fill="url(#wl)"/><rect x="560" y="320" width="480" height="18" style="fill:var(--wall2)"/><path d="M700 320 Q800 190 900 320Z" style="fill:var(--wall)"/><path d="M730 320 Q800 220 870 320Z" fill="url(#gl)" opacity=".5"/><rect x="792" y="160" width="16" height="70" style="fill:var(--wall2)"/><circle cx="800" cy="152" r="14" style="fill:var(--wall)" stroke="#9fd3f3" stroke-width="3"/>`;
- for(let i=0;i<8;i++)d+=`<rect x="${600+i*52}" y="350" width="16" height="170" rx="4" style="fill:var(--wall)"/><rect x="${596+i*52}" y="345" width="24" height="8" style="fill:var(--wall2)"/>`;
- d+=`<rect x="560" y="520" width="480" height="20" style="fill:var(--wall3)"/><path d="M740 540 h120 l20 20 h-160z" style="fill:var(--wall2)"/>${win(1000,350,36,150,1,4,6)}${win(566,350,30,150,1,4,6)}
- <rect x="760" y="420" width="80" height="100" rx="40" fill="url(#gl)"/></g>`;
- // pusat data (12)
- d+=`<g><rect x="1070" y="390" width="200" height="150" rx="8" fill="url(#wl)"/><rect x="1086" y="410" width="168" height="100" rx="6" fill="#2b3a4e"/>`;
- for(let i=0;i<6;i++){d+=`<rect x="${1094+i*27}" y="418" width="20" height="84" rx="2" fill="#3d4f66"/>`;for(let j=0;j<6;j++)d+=`<rect x="${1098+i*27}" y="${424+j*13}" width="12" height="3" fill="#9fd3f3" class="${(i+j)%3?'':'blink'}"/>`}
- d+=`<circle cx="1110" cy="378" r="14" style="fill:var(--wall2)"/><circle cx="1150" cy="378" r="14" style="fill:var(--wall2)"/><rect x="1070" y="530" width="200" height="12" style="fill:var(--wall3)"/></g>`;
- // hab industri (9)
- d+=`<g><rect x="1300" y="240" width="130" height="300" rx="8" fill="url(#gl)"/>${win(1300,240,130,300,3,10,6,'gl2')}<rect x="1440" y="300" width="130" height="240" rx="8" fill="url(#wl)"/>${win(1446,306,118,200,3,6,8)}<rect x="1425" y="380" width="22" height="14" style="fill:var(--wall2)"/><rect x="1300" y="528" width="270" height="14" style="fill:var(--wall3)"/></g>`;
- // tanah dan plaza
- d+=`<path d="M0 540 H1600 V900 H0Z" style="fill:var(--grass)"/><path d="M0 600 Q800 560 1600 600 V900 H0Z" fill="url(#pl)"/>`;
- for(let i=0;i<20;i++)d+=`<path d="M${i*90-40} 900 L${i*80+20} 600" style="stroke:var(--plaza2)" stroke-width="2" opacity=".6"/>`;
- // dewan kuliah potongan (3)
- d+=`<g><rect x="110" y="560" width="430" height="200" rx="14" fill="url(#wl)"/><rect x="124" y="574" width="402" height="172" rx="10" style="fill:var(--int)"/>
- <rect x="140" y="586" width="150" height="88" rx="6" fill="#2b3a4e"/><rect x="146" y="592" width="138" height="76" fill="url(#scr)"/><path d="M156 656 l22-18 18 10 24-26 22 12 30-20" stroke="#22679a" stroke-width="3" fill="none"/><circle cx="260" cy="606" r="9" fill="#22679a" opacity=".6"/>
- <path d="M300 600 l40 -20 v60 l-40 20z" fill="url(#holo)" class="float"/>`;
- for(let r=0;r<2;r++)d+=`<rect x="${300+r*10}" y="${690+r*30}" width="${210-r*10}" height="10" rx="3" style="fill:var(--wall3)"/>`;
- [[330,690,SK[1],'#9fd3f3',{hijab:'#cfe6f6'}],[380,690,SK[2],'#e6e8ec',{}],[430,690,SK[0],'#22679a',{long:1}],[480,690,SK[3],'#cdd3da',{hijab:'#2b3a4e'}],[345,720,SK[4],'#6fb6e6',{}],[400,720,SK[1],'#f4f3ef',{hijab:'#9fd3f3'}],[455,720,SK[2],'#3a4a60',{glasses:1}]].forEach(([x,y,sk,sh,o])=>d+=person(x,y,.62,Object.assign({sit:1,skin:sk,shirt:sh,laptop:1},o)));
- d+=person(232,742,.82,{skin:SK[2],shirt:'#ffffff',coat:'#3a4a60',pants:'#2b3a4e',glasses:1,tablet:1})+`</g>`;
- // makmal komputer (4)
- d+=`<g><rect x="570" y="590" width="340" height="170" rx="14" fill="url(#wl)"/><rect x="584" y="604" width="312" height="142" rx="10" style="fill:var(--int)"/><rect x="600" y="612" width="280" height="22" rx="6" fill="#2b3a4e"/><text x="740" y="628" text-anchor="middle" font="700 12px Manrope" fill="#9fd3f3" style="font:700 12px Manrope">MAKMAL AI MAYA</text>`;
- for(let r=0;r<2;r++){d+=`<rect x="596" y="${680+r*44}" width="288" height="8" rx="3" style="fill:var(--wall3)"/>`;for(let i=0;i<5;i++){d+=monitor(626+i*58,680+r*44,.8,i%2);}}
- [[626,700,SK[0],'#9fd3f3',{hijab:'#e6e8ec'}],[742,700,SK[3],'#22679a',{}],[800,700,SK[1],'#cdd3da',{long:1}],[684,744,SK[2],'#f4f3ef',{glasses:1}],[858,744,SK[4],'#6fb6e6',{hijab:'#22679a'}]].forEach(([x,y,sk,sh,o])=>d+=person(x,y,.55,Object.assign({sit:1,skin:sk,shirt:sh},o)));
- d+=`</g>`;
- // bilik latihan pensyarah (5)
- d+=`<g><rect x="950" y="600" width="260" height="160" rx="14" fill="url(#wl)"/><rect x="964" y="614" width="232" height="132" rx="10" style="fill:var(--int)"/><rect x="980" y="626" width="110" height="60" rx="6" fill="#2b3a4e"/><rect x="985" y="631" width="100" height="50" fill="url(#scr)"/><text x="1035" y="661" text-anchor="middle" style="font:700 11px Manrope" fill="#22679a">BOOTCAMP AI</text>`;
- d+=person(1000,744,.66,{skin:SK[1],shirt:'#cdd3da',coat:'#6f7c8d',hijab:'#9fd3f3',skirt:'#3a4a60'})+person(1060,744,.66,{skin:SK[0],shirt:'#ffffff',coat:'#2b3a4e',glasses:1,vr:1})+person(1120,744,.66,{skin:SK[3],shirt:'#9fd3f3',coat:'#3a4a60',tablet:1})+person(1170,744,.66,{skin:SK[2],shirt:'#e6e8ec',long:1,book:'#22679a'})+`</g>`;
- // pusat kerjaya (10)
- d+=`<g><path d="M1240 760 V640 Q1320 600 1400 640 V760Z" fill="url(#wl)"/><path d="M1256 760 V650 Q1320 618 1384 650 V760Z" fill="url(#gl)" opacity=".9"/><rect x="1290" y="676" width="60" height="44" rx="4" fill="#2b3a4e"/><rect x="1294" y="680" width="52" height="36" fill="url(#scr)"/><path d="M1300 708 h10 v-8 h10 v-8 h10 v-6 h10" stroke="#22679a" stroke-width="2" fill="none"/>${person(1272,760,.62,{skin:SK[4],shirt:'#22679a',bag:'#cdd3da'})}${person(1368,760,.62,{skin:SK[1],shirt:'#f4f3ef',hijab:'#6fb6e6',skirt:'#9fd3f3',tablet:1})}</g>`;
- // inkubator TTO (8)
- d+=`<g><rect x="1430" y="630" width="160" height="130" rx="16" fill="url(#wl)"/><rect x="1444" y="644" width="132" height="70" rx="8" fill="url(#gl)"/><path d="M1488 676 l12-22 12 22z" fill="#22679a"/><rect x="1494" y="676" width="12" height="16" fill="#22679a"/><path d="M1486 700 q14 10 28 0" stroke="#9fd3f3" stroke-width="4" fill="none"/>${person(1470,760,.6,{skin:SK[2],shirt:'#cdd3da',coat:'#3a4a60'})}${person(1550,760,.6,{skin:SK[0],shirt:'#9fd3f3',laptop:1})}</g>`;
- // pintu antarabangsa (11)
- d+=`<g><rect x="18" y="600" width="14" height="190" style="fill:var(--wall2)"/><rect x="84" y="600" width="14" height="190" style="fill:var(--wall2)"/><path d="M18 600 Q58 560 98 600" stroke="#cdd3da" stroke-width="10" fill="none"/><circle cx="58" cy="640" r="22" fill="url(#gl)" stroke="#9fd3f3" stroke-width="3"/><path d="M36 640 h44 M58 618 v44 M42 628 q16 12 32 0 M42 652 q16-12 32 0" stroke="#22679a" stroke-width="1.5" fill="none"/>${person(58,820,.9,{skin:SK[1],shirt:'#3a4a60',coat:'#6f7c8d',suit:'#9fd3f3',glasses:1})}</g>`;
- // pokok
- d+=[[60,560,.7],[548,600,.7],[930,600,.6],[1230,610,.55],[1600,560,.7]].map(a=>tree(...a)).join('');
- // pentadbir di tangga canselori
- d+=person(780,560,.7,{skin:SK[0],shirt:'#ffffff',coat:'#22679a',hijab:'#cdd3da',skirt:'#3a4a60',tablet:1})+person(830,560,.7,{skin:SK[3],shirt:'#e6e8ec',coat:'#2b3a4e',glasses:1});
- // plaza: orang ramai
- d+=person(360,860,1.05,{skin:SK[0],shirt:'#1e2a3a',cap:1,hijab:'#9fd3f3',skirt:'#1e2a3a'})+person(420,860,1.05,{skin:SK[2],shirt:'#1e2a3a',cap:1})+person(640,850,1,{skin:SK[1],shirt:'#9fd3f3',bag:'#6f7c8d',laptop:1,step:1})+person(700,856,1,{skin:SK[3],shirt:'#f4f3ef',long:1,book:'#22679a'})+person(1120,846,1,{skin:SK[4],shirt:'#cdd3da',bag:'#22679a',step:1});
+ d+=`<rect width="1600" height="${H}" fill="url(#sky)"/><circle cx="1300" cy="120" r="170" fill="url(#sunG)"/><circle cx="1300" cy="120" r="46" style="fill:var(--sun)"/>`;
+ d+=`<g fill="#ffffff" opacity=".7"><ellipse cx="240" cy="110" rx="90" ry="22"/><ellipse cx="290" cy="94" rx="50" ry="22"/><ellipse cx="1000" cy="70" rx="110" ry="20"/><ellipse cx="1050" cy="56" rx="55" ry="20"/></g>`;
+ d+=`<path d="M0 330 Q200 270 420 310 T860 290 T1260 300 T1600 280 V420 H0Z" style="fill:var(--grass2)" opacity=".6"/>`;
+ for(let i=0;i<14;i++){const x=40+i*115,h=40+((i*37)%70);if(x>420&&x<1180)continue;d+=`<rect x="${x}" y="${360-h}" width="44" height="${h+60}" rx="4" style="fill:var(--wall3)" opacity=".45"/>`}
+ // teres 1: pengurusan tertinggi
+ d+=terrace(420,380)+[[300,410,.8],[1300,410,.8]].map(a=>tree(...a)).join('')+put('chancellery',B_chancellery());
+ // teres 2: tadbir urus akademik
+ d+=terrace(640,447)+[[420,632,.75],[1180,632,.75],[300,632,.6]].map(a=>tree(...a)).join('');
+ d+=`<g><rect x="600" y="500" width="400" height="140" rx="12" fill="url(#wl)"/><rect x="600" y="490" width="400" height="16" rx="6" style="fill:var(--wall2)"/>${win(616,516,250,96,5,2,8)}<rect x="880" y="516" width="104" height="70" rx="6" fill="#2b3a4e"/><rect x="885" y="521" width="94" height="60" fill="url(#scr)"/><path d="M894 568 h14 v-10 h14 v-10 h14 v-8 h14" stroke="#22679a" stroke-width="2.5" fill="none"/><path d="M890 532 h40 M890 540 h28" stroke="#22679a" stroke-width="2"/><rect x="660" y="462" width="160" height="26" rx="13" fill="#2b3a4e"/><text x="740" y="480" text-anchor="middle" style="font:700 12px Manrope" fill="#9fd3f3">KURIKULUM</text><rect x="770" y="590" width="60" height="50" rx="6" fill="url(#gl)"/></g>`;
+ d+=person(700,640,.66,{skin:SK[1],shirt:'#f4f3ef',coat:'#22679a',hijab:'#9fd3f3',skirt:'#3a4a60',book:'#cdd3da'})+person(860,640,.66,{skin:SK[2],shirt:'#ffffff',coat:'#6f7c8d',glasses:1,tablet:1});
+ // teres 3: pengajaran dan pembelajaran
+ d+=terrace(930,667)+put('library',B_library())+put('lecture',B_lecture())+put('lab',B_lab())+put('lecturer',B_lecturer())+tree(1545,900,.55);
+ // teres 4: penyelidikan dan inovasi
+ d+=terrace(1210,957)+[[90,1200,.8],[560,1200,.7],[1020,1200,.6],[1480,1200,.8]].map(a=>tree(...a)).join('')+put('research',B_research())+put('data',B_data())+put('tto',B_tto());
+ d+=`<g class="float" transform="translate(560,1010)"><rect x="-18" y="-4" width="36" height="8" rx="4" fill="#2b3a4e"/><path d="M-30 -8 h20 M10 -8 h20" stroke="#6f7c8d" stroke-width="3"/><circle cx="0" cy="6" r="4" fill="#9fd3f3"/></g>`;
+ // teres 5: hubungan industri dan antarabangsa
+ d+=terrace(1470,1237)+[[380,1460,.75],[930,1460,.7],[1520,1460,.7]].map(a=>tree(...a)).join('')+put('gate',B_gate())+put('career',B_career())+put('industry',B_industry());
+ // plaza depan
+ d+=`<path d="M0 1497 H1600 V${H} H0Z" fill="url(#pl)"/>`;
+ d+=`<g transform="translate(0 720)">${(()=>{let d='';d+=person(360,860,1.05,{skin:SK[0],shirt:'#1e2a3a',cap:1,hijab:'#9fd3f3',skirt:'#1e2a3a'})+person(420,860,1.05,{skin:SK[2],shirt:'#1e2a3a',cap:1})+person(640,850,1,{skin:SK[1],shirt:'#9fd3f3',bag:'#6f7c8d',laptop:1,step:1})+person(700,856,1,{skin:SK[3],shirt:'#f4f3ef',long:1,book:'#22679a'})+person(1120,846,1,{skin:SK[4],shirt:'#cdd3da',bag:'#22679a',step:1});
  d+=`<g><rect x="860" y="800" width="160" height="10" rx="4" style="fill:var(--wall3)"/><rect x="870" y="810" width="8" height="40" style="fill:var(--wall3)"/><rect x="1002" y="810" width="8" height="40" style="fill:var(--wall3)"/>${person(900,852,.9,{sit:1,skin:SK[1],shirt:'#22679a',laptop:1,hijab:'#f4f3ef'})}${person(980,852,.9,{sit:1,skin:SK[2],shirt:'#e6e8ec',laptop:1,glasses:1})}<path d="M920 770 l50 -20 v40 l-50 20z" fill="url(#holo)" class="float"/></g>`;
  // robot penghantar
  d+=`<g transform="translate(1300,850)"><ellipse cx="0" cy="0" rx="26" ry="5" fill="var(--shadow)"/><rect x="-24" y="-40" width="48" height="34" rx="12" style="fill:var(--wall)" stroke="#cdd3da" stroke-width="2"/><rect x="-14" y="-32" width="28" height="10" rx="5" fill="#2b3a4e"/><circle cx="-6" cy="-27" r="2.5" fill="#9fd3f3"/><circle cx="6" cy="-27" r="2.5" fill="#9fd3f3"/><circle cx="-14" cy="-4" r="6" fill="#2b3a4e"/><circle cx="14" cy="-4" r="6" fill="#2b3a4e"/><rect x="-1" y="-52" width="2" height="12" fill="#6f7c8d"/><circle cx="0" cy="-54" r="3" fill="#9fd3f3" class="blink"/></g>`;
- // pejalan kaki bergerak
- d+=`<g transform="translate(0,800)"><g class="walk">${person(0,0,.8,{skin:SK[0],shirt:'#9fd3f3',bag:'#3a4a60',step:1})}</g></g><g transform="translate(0,790)"><g class="walk b">${person(0,0,.75,{skin:SK[2],shirt:'#cdd3da',hijab:'#22679a',skirt:'#6f7c8d',step:1,book:'#9fd3f3'})}</g></g>`;
- // dron
- d+=`<g class="float" transform="translate(560,230)"><rect x="-18" y="-4" width="36" height="8" rx="4" fill="#2b3a4e"/><path d="M-30 -8 h20 M10 -8 h20" stroke="#6f7c8d" stroke-width="3"/><circle cx="0" cy="6" r="4" fill="#9fd3f3"/></g>`;
+ return d})()}</g>`;
+ d+=`<g transform="translate(0 1555)"><g class="walk">${person(0,0,.8,{skin:SK[0],shirt:'#9fd3f3',bag:'#3a4a60',step:1})}</g></g><g transform="translate(0 1545)"><g class="walk b">${person(0,0,.75,{skin:SK[2],shirt:'#cdd3da',hijab:'#22679a',skirt:'#6f7c8d',step:1,book:'#9fd3f3'})}</g></g>`;
  $('#world').innerHTML=d;}
 
 /* ---------- Tempat (titik panas) ---------- */
 const P=[
-{id:'canselori',x:800,y:250,name:['Dewan Canselori','Chancellery'],acts:['e3-1','e3-4'],lead:'e3',zoom:[540,140,520,430],
+{id:'canselori',b:'chancellery',lv:1,x:800,y:250,name:['Dewan Canselori','Chancellery'],acts:['e3-1','e3-4'],lead:'e3',zoom:[540,140,520,430],
  vis:['Pengurusan UM menjadikan AI sebahagian strategi universiti. Satu dasar AI universiti mengikat pengajaran, penilaian, pentadbiran dan etika, dan beberapa fakulti menjadi perintis yang berkongsi pengalaman dengan kampus lain.','UM management makes AI part of university strategy. One university AI policy ties together teaching, assessment, administration and ethics, and several faculties act as pioneers that share their experience with other campuses.']},
-{id:'akred',x:600,y:430,name:['Pejabat Kurikulum','Curriculum Office'],acts:['e3-2','e2-7'],lead:'e3',zoom:[540,320,320,240],
+{id:'akred',lv:2,x:600,y:520,name:['Pejabat Kurikulum','Curriculum Office'],acts:['e3-2','e2-7'],lead:'e3',zoom:[560,430,500,240],
  vis:['Cadangan kursus AI baharu disediakan mengikut standard AI MQA sejak hari pertama, jadi ia boleh ditawarkan lebih cepat. Kursus mikro direka supaya kreditnya boleh dikumpul ke arah sijil atau ijazah.','New AI course proposals follow MQA\'s AI standards from day one, so they can be offered sooner. Micro-courses are designed so their credits can add up to a certificate or degree.']},
-{id:'kuliah',x:330,y:575,name:['Dewan Kuliah','Lecture Hall'],acts:['e3-3','i5-1','i5-2'],lead:'i5',zoom:[100,550,460,230],
- vis:['Dalam kuliah, AI menjadi alat biasa di semua bidang, dari perubatan hingga undang-undang. Bahan kursus STEM menyesuaikan diri dengan kemajuan setiap pelajar, dan pensyarah melihat siapa yang perlukan bantuan lebih awal.','In lectures AI is an ordinary tool in every field, from medicine to law. STEM course material adapts to each student\'s progress, and lecturers can see early who needs more help.']},
-{id:'makmal',x:740,y:600,name:['Makmal AI Maya','Virtual AI Lab'],acts:['e3-7','e6-8','e6-7'],lead:'e3',zoom:[560,580,360,190],
- vis:['Pelajar tidak lagi bergantung pada komputer riba sendiri. Mereka log masuk ke makmal maya untuk kuasa pengkomputeran, set data dan ruang ujian, dan berkongsi kod dalam repositori terbuka.','Students no longer depend on their own laptops. They log in to the virtual lab for computing power, datasets and test spaces, and share code in open repositories.']},
-{id:'pensyarah',x:1080,y:612,name:['Bilik Latihan Pensyarah','Lecturer Training Room'],acts:['e3-5','e3-6'],lead:'e3',zoom:[940,590,280,180],
+{id:'pensyarah',b:'lecturer',lv:3,x:1080,y:612,name:['Bilik Latihan Pensyarah','Lecturer Training Room'],acts:['e3-5','e3-6'],lead:'e3',zoom:[940,590,280,180],
  vis:['Pensyarah mengikuti bengkel AI berperingkat dan berkongsi amalan dalam komuniti amalan. Ada yang baru pulang dari penempatan di makmal AI luar negara dan membawa contoh baharu untuk kelas.','Lecturers attend tiered AI workshops and share practice in a community of practice. Some are just back from attachments at overseas AI labs with fresh examples for class.']},
-{id:'perpus',x:390,y:330,name:['Perpustakaan Pintar','Smart Library'],acts:['i5-3','e2-1','e2-2'],lead:'i5',zoom:[260,290,270,260],
+{id:'kuliah',b:'lecture',lv:3,x:330,y:575,name:['Dewan Kuliah','Lecture Hall'],acts:['e3-3','i5-1','i5-2'],lead:'i5',zoom:[100,550,460,230],
+ vis:['Dalam kuliah, AI menjadi alat biasa di semua bidang, dari perubatan hingga undang-undang. Bahan kursus STEM menyesuaikan diri dengan kemajuan setiap pelajar, dan pensyarah melihat siapa yang perlukan bantuan lebih awal.','In lectures AI is an ordinary tool in every field, from medicine to law. STEM course material adapts to each student\'s progress, and lecturers can see early who needs more help.']},
+{id:'makmal',b:'lab',lv:3,x:740,y:600,name:['Makmal AI Maya','Virtual AI Lab'],acts:['e3-7','e6-8','e6-7'],lead:'e3',zoom:[560,580,360,190],
+ vis:['Pelajar tidak lagi bergantung pada komputer riba sendiri. Mereka log masuk ke makmal maya untuk kuasa pengkomputeran, set data dan ruang ujian, dan berkongsi kod dalam repositori terbuka.','Students no longer depend on their own laptops. They log in to the virtual lab for computing power, datasets and test spaces, and share code in open repositories.']},
+{id:'perpus',b:'library',lv:3,x:390,y:330,name:['Perpustakaan Pintar','Smart Library'],acts:['i5-3','e2-1','e2-2'],lead:'i5',zoom:[260,290,270,260],
  vis:['Di perpustakaan, pelajar duduk bersama penasihat dan melihat satu paparan yang menghimpunkan prestasi akademik, minat dan pilihan kerjaya, serta kemahiran yang masih perlu diasah.','In the library students sit with an adviser and look at one view that brings together academic results, interests and career options, plus the skills still to build.']},
-{id:'riset',x:155,y:330,name:['Menara Penyelidikan','Research Tower'],acts:['e6-1','e6-2','e6-3','e6-4','e6-5','e6-6','e6-9','e6-10'],lead:'e6',zoom:[40,110,260,440],
+{id:'riset',b:'research',lv:4,x:155,y:330,name:['Menara Penyelidikan','Research Tower'],acts:['e6-1','e6-2','e6-3','e6-4','e6-5','e6-6','e6-9','e6-10'],lead:'e6',zoom:[40,110,260,440],
  vis:['Kumpulan penyelidikan AI UM berada di bawah satu hab. Pasukan rentas fakulti menangani isu kesihatan, bandar dan pengangkutan bersama syarikat, dan penyelidik dari negara jiran datang bekerja di sini.','UM\'s AI research groups sit under one hub. Cross-faculty teams tackle health, city and transport issues with companies, and researchers from neighbouring countries come to work here.']},
-{id:'tto',x:1510,y:712,name:['Inkubator & Pemindahan Teknologi','Incubator & Tech Transfer'],acts:['e6-11','e6-12','e7-2'],lead:'e6',zoom:[1400,600,200,180],
+{id:'data',b:'data',lv:4,x:1170,y:350,name:['Pusat Data & Superkomputer','Data Centre & Supercomputing'],acts:['e10-1','e10-2','e6-8'],lead:'e10',zoom:[1050,330,240,230],
+ vis:['Penyelidik dan pelajar pascasiswazah melatih model besar di superkomputer nasional. Keperluan GPU setiap fakulti dianggar setahun lebih awal dan disalurkan melalui kontrak gabungan.','Researchers and postgraduates train large models on the national supercomputer. Each faculty\'s GPU needs are estimated a year ahead and met through pooled contracts.']},
+{id:'tto',b:'tto',lv:4,x:1510,y:712,name:['Inkubator & Pemindahan Teknologi','Incubator & Tech Transfer'],acts:['e6-11','e6-12','e7-2'],lead:'e6',zoom:[1400,600,200,180],
  vis:['Penemuan makmal dilindungi lebih awal dan dilesenkan melalui khidmat sehenti. Syarikat terbitan UM mendapat kredit pengkomputeran untuk membina produk pertama mereka.','Lab discoveries are protected early and licensed through a one-stop service. UM spin-offs get computing credits to build their first products.']},
-{id:'industri',x:1430,y:230,name:['Hab Industri','Industry Hub'],acts:['e3-8','e3-9','e7-1','e7-3','e2-6'],lead:'e3',zoom:[1280,210,310,350],
- vis:['Syarikat yang bergantung pada AI berada dekat dengan kampus. Pelajar tahun akhir menyelesaikan masalah sebenar syarikat, menjalani perantisan, dan dibimbing pakar AI yang ditempatkan di syarikat itu.','Companies that rely on AI sit close to campus. Final-year students solve the companies\' real problems, do apprenticeships, and are mentored by AI experts placed there.']},
-{id:'kerjaya',x:1320,y:572,name:['Pusat Kerjaya','Career Centre'],acts:['e2-3','e2-4','e2-5','e2-7'],lead:'e2',zoom:[1220,580,200,190],
+{id:'kerjaya',b:'career',lv:5,x:1320,y:572,name:['Pusat Kerjaya','Career Centre'],acts:['e2-3','e2-4','e2-5','e2-7'],lead:'e2',zoom:[1220,580,200,190],
  vis:['Alumni yang mahu bertukar kerjaya datang semula ke UM. Mereka menggunakan kredit latihan untuk kursus pendek berasaskan projek, dan kredit itu dikira ke arah kelayakan formal.','Alumni who want to change careers come back to UM. They use training credits for short project-based courses, and those credits count towards formal qualifications.']},
-{id:'global',x:58,y:575,name:['Pintu Antarabangsa','International Gate'],acts:['e1-1','e1-2','e1-3','e1-4','e1-5','e1-6'],lead:'e1',zoom:[0,540,220,300],
- vis:['Alumni UM yang menjadi pakar AI di luar negara kembali sebagai profesor pelawat. Pakar antarabangsa yang baru tiba dibantu urusan visa, rumah dan sekolah anak, dan penerima fellowship pulang dengan pelan impak.','UM alumni who became AI experts abroad return as visiting professors. Newly arrived international experts get help with visas, housing and schools, and fellowship holders come home with impact plans.']},
-{id:'data',x:1170,y:350,name:['Pusat Data & Superkomputer','Data Centre & Supercomputing'],acts:['e10-1','e10-2','e6-8'],lead:'e10',zoom:[1050,330,240,230],
- vis:['Penyelidik dan pelajar pascasiswazah melatih model besar di superkomputer nasional. Keperluan GPU setiap fakulti dianggar setahun lebih awal dan disalurkan melalui kontrak gabungan.','Researchers and postgraduates train large models on the national supercomputer. Each faculty\'s GPU needs are estimated a year ahead and met through pooled contracts.']}];
+{id:'industri',b:'industry',lv:5,x:1430,y:230,name:['Hab Industri','Industry Hub'],acts:['e3-8','e3-9','e7-1','e7-3','e2-6'],lead:'e3',zoom:[1280,210,310,350],
+ vis:['Syarikat yang bergantung pada AI berada dekat dengan kampus. Pelajar tahun akhir menyelesaikan masalah sebenar syarikat, menjalani perantisan, dan dibimbing pakar AI yang ditempatkan di syarikat itu.','Companies that rely on AI sit close to campus. Final-year students solve the companies\' real problems, do apprenticeships, and are mentored by AI experts placed there.']},
+{id:'global',b:'gate',lv:5,x:58,y:575,name:['Pintu Antarabangsa','International Gate'],acts:['e1-1','e1-2','e1-3','e1-4','e1-5','e1-6'],lead:'e1',zoom:[0,540,220,300],
+ vis:['Alumni UM yang menjadi pakar AI di luar negara kembali sebagai profesor pelawat. Pakar antarabangsa yang baru tiba dibantu urusan visa, rumah dan sekolah anak, dan penerima fellowship pulang dengan pelan impak.','UM alumni who became AI experts abroad return as visiting professors. Newly arrived international experts get help with visas, housing and schools, and fellowship holders come home with impact plans.']}];
+P.forEach(p=>{if(p.b){[p.x,p.y]=mapXY(p.b,p.x,p.y);const nx=TF[p.b][2],ny=TF[p.b][3];p.zoom=[Math.min(1000,Math.max(0,nx-300)),ny-300,600,320]}});
+{const ps=P.find(p=>p.id==='pensyarah');ps.x-=120;const tt=P.find(p=>p.id==='tto');tt.x-=60;const m=(id,dx,dy)=>{const p=P.find(q=>q.id===id);p.x+=dx;p.y+=dy};m('global',30,70);m('kerjaya',0,60);m('industri',40,70)}
+const LV={1:['Pengurusan tertinggi','Top management'],2:['Tadbir urus akademik','Academic governance'],3:['Pengajaran dan pembelajaran','Teaching and learning'],4:['Penyelidikan dan inovasi','Research and innovation'],5:['Hubungan industri dan antarabangsa','Industry and international links']};
 const byId=id=>{const [a,n]=id.split('-'),ar=A.find(x=>x.id===a);let f=null;ar.th.forEach(th=>th.a.forEach(x=>{if(x.no===+n)f=x}));return [ar,f]};
-function pins(){$('#pins').innerHTML=P.map((p,i)=>{const lw=t(p.name).length*7.6+24,left=p.x+lw+40>1600;return `<g class="pin" tabindex="0" role="button" data-p="${i}" aria-label="${i+1}. ${esc(t(p.name))}" transform="translate(${p.x},${p.y})">
+function pins(){$('#pins').innerHTML=[[420,1],[640,2],[930,3],[1210,4],[1470,5]].map(([y,n])=>lvTag(y-2,n)).join('')+P.map((p,i)=>{const lw=t(p.name).length*7.6+24,left=p.x+lw+40>1600;return `<g class="pin" tabindex="0" role="button" data-p="${i}" aria-label="${i+1}. ${esc(t(p.name))}" transform="translate(${p.x},${p.y})">
  <circle class="pulse" r="22"/><rect class="tag" x="${left?-lw-26:20}" y="-15" width="${lw}" height="30" rx="15"/><text class="tl" x="${left?-lw-14:32}" y="5">${esc(t(p.name))}</text><circle class="dot" r="17"/><text y="5">${i+1}</text></g>`}).join('')}
 function thumb(z,cls=''){return `<svg class="${cls}" viewBox="${z.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>`}
 
@@ -588,16 +666,16 @@ const four=a=>`<div class="q4">${[['g',a.goal],['w',a.what],['s',a.who],['h',a.h
 const actRow=(a,x,q)=>`<details class="act"${q?' open':''}><summary><span class="n">${a.code}.${x.no}</span><span class="tt"><h4>${hl(t(x.t),q)}</h4><span class="hint">${esc(t(x.th.t))}</span></span></summary>
  <dl><dt>${ic('g')}${t(LB.g)}</dt><dd>${hl(t(x.th.g),q)}</dd><dt>${ic('w')}${t(LB.w)}</dt><dd>${hl(t(x.w),q)}</dd><dt>${ic('s')}${t(LB.s)}</dt><dd>${hl(t(x.s),q)}</dd><dt>${ic('h')}${t(LB.h)}</dt><dd>${hl(t(x.h),q)}</dd></dl>${src(a,x.p)}</details>`;
 function area(id){const a=A.find(x=>x.id===id);
- const html=`<span class="k">${esc(t(a.src))}</span><h2>${esc(t(a.name))}</h2>
+ const html=`<span class="k">${esc(gtag(a))} · ${esc(t(a.pil))}</span><h2>${esc(a.code)}: ${esc(t(a.name))}</h2><p class="hint" style="margin:4px 0 8px">${L==='ms'?'Dalam dokumen':'In the document'}: ${esc(t(a.src))}</p>
  <p class="meta"><span>${L==='ms'?'Peneraju':'Key lead'}: <b>${esc(t(a.lead))}</b></span></p>${four(a)}
  <p>${src(a,a.p)}</p>
  <h3 style="margin:18px 0 4px">${L==='ms'?'Tindakan yang dicadangkan':'Proposed actions'} (${a.th.reduce((n,th)=>n+th.a.length,0)})</h3><p class="hint">${L==='ms'?'Ketik satu tindakan untuk melihat sasaran, apa, siapa dan bagaimana.':'Tap an action to see the target, what, who and how.'}</p>
  ${a.th.map(th=>th.a.map(x=>actRow(a,x)).join('')).join('')}`;
  if($('#modal').classList.contains('open'))swapM(L==='ms'?'Bahagian pelan':'Plan section',html);else openM(L==='ms'?'Bahagian pelan':'Plan section',html)}
 function place(i){curP=i;const p=P[i],a=A.find(x=>x.id===p.lead),other=[...new Set(p.acts.map(id=>id.split('-')[0]))].filter(x=>x!==a.id);
- const html=`${thumb(p.zoom,'zoom')}<span class="k">${i+1} / ${P.length}</span><h2>${esc(t(p.name))}</h2>
+ const html=`${thumb(p.zoom,'zoom')}<span class="k">${i+1} / ${P.length} · ${L==='ms'?'Tahap':'Level'} ${p.lv}: ${esc(t(LV[p.lv]))}</span><h2>${esc(t(p.name))}</h2>
  <div class="vis"><span class="k">${L==='ms'?'Suasana di UM pada 2030 (gambaran)':'UM in 2030 (an imagined scene)'}</span><p>${esc(t(p.vis))}</p></div>
- <span class="k">${esc(a.code)} · ${esc(t(a.name))}</span>${four(a)}<p>${src(a,a.p)} <button class="lnk" data-area="${a.id}">${L==='ms'?'Lihat bahagian penuh':'See the full section'} →</button></p>
+ <span class="k">${esc(a.code)} · ${esc(gtag(a))} · ${esc(t(a.name))}</span>${four(a)}<p>${src(a,a.p)} <button class="lnk" data-area="${a.id}">${L==='ms'?`Lihat semua tindakan ${a.code}`:`See all ${a.code} actions`} →</button></p>
  <h3 style="margin:18px 0 4px">${L==='ms'?'Tindakan di sini':'Actions here'} (${p.acts.length})</h3>
  ${p.acts.map(id=>{const [ar,x]=byId(id);return x?actRow(ar,x):''}).join('')}
  ${other.length?`<p class="hint" style="margin-top:12px">${L==='ms'?'Juga berkaitan':'Also related'}: ${other.map(id=>{const o=A.find(x=>x.id===id);return `<button class="lnk" data-area="${id}">${esc(o.code)} ${esc(t(o.name))}</button>`}).join(' · ')}</p>`:''}
@@ -610,12 +688,13 @@ $('#mB').addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(
 $('#pins').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)place(+g.dataset.p)});
 $('#pins').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();place(+g.dataset.p)}});
 
-function places(){openM(L==='ms'?'Semua tempat':'All places',`<h2>${L==='ms'?'12 sudut kampus 2030':'12 corners of the 2030 campus'}</h2><p class="lede">${L==='ms'?'Setiap tempat menunjukkan tindakan pelan yang sudah berjalan di UM.':'Each place shows plan actions already running at UM.'}</p><div class="places">${P.map((p,i)=>`<button class="place" data-p="${i}">${thumb(p.zoom)}<span>${i+1}. ${esc(t(p.name))}</span></button>`).join('')}</div>
- <h3 style="margin:22px 0 8px">${L==='ms'?'Atau buka mengikut bahagian pelan':'Or open by plan section'}</h3><div class="chips">${A.map(a=>`<button class="chip" data-area="${a.id}">${esc(a.code)} · ${esc(t(a.name))}</button>`).join('')}</div>`)}
+function places(){openM(L==='ms'?'Semua tempat':'All places',`<h2>${L==='ms'?'12 sudut kampus 2030':'12 corners of the 2030 campus'}</h2><p class="lede">${L==='ms'?'Disusun mengikut tahap organisasi universiti, dari pengurusan tertinggi hingga hubungan luar.':'Ordered by the university\'s organisational levels, from top management to outside links.'}</p>${[1,2,3,4,5].map(l=>`<span class="k" style="margin-top:14px">${L==='ms'?'Tahap':'Level'} ${l} · ${esc(t(LV[l]))}</span><div class="places">${P.map((p,i)=>p.lv===l?`<button class="place" data-p="${i}">${thumb(p.zoom)}<span>${i+1}. ${esc(t(p.name))}</span></button>`:'').join('')}</div>`).join('')}
+ <h3 style="margin:24px 0 4px">${L==='ms'?'Atau buka mengikut susunan dokumen':'Or open in the document\'s order'}</h3>${groups()}`)}
+function groups(){return ['I','E'].map(g=>`<div class="grp"><span class="k">${esc(t(GRP[g].n))} (${g})</span><p class="hint">${esc(t(GRP[g].d))}</p><div class="chips">${ORD.filter(a=>a.g===g).map(a=>`<button class="chip" data-area="${a.id}">${esc(a.code)} · ${esc(t(a.name))}</button>`).join('')}</div></div>`).join('')}
 let query='';
 function search(){openM(L==='ms'?'Semua tindakan':'All actions',`<h2>${L==='ms'?`${total} tindakan yang dicadangkan`:`${total} proposed actions`}</h2><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" value="${esc(query)}" placeholder="${L==='ms'?'Cari, cth. perantisan, MQA, pensyarah':'Search, e.g. apprenticeship, MQA, lecturer'}"></label><div id="res"></div>`);
- const run=()=>{const q=query.toLowerCase();let n=0;const out=A.map(a=>{const hits=[];a.th.forEach(th=>th.a.forEach(x=>{if(!q||[x.t,x.w,x.s,x.h,th.t,th.g].map(t).join(' ').toLowerCase().includes(q))hits.push(x)}));n+=hits.length;
-  return hits.length?`<h3 style="margin:20px 0 4px"><button class="lnk h" data-area="${a.id}">${esc(a.code)} · ${esc(t(a.name))}</button></h3><p class="hint">${esc(t(a.lead))} · ${src(a,a.p,1)}</p>${hits.map(x=>actRow(a,x,query)).join('')}`:''}).join('');
+ const run=()=>{const q=query.toLowerCase();let n=0,lastG='';const out=ORD.map(a=>{const hits=[];a.th.forEach(th=>th.a.forEach(x=>{if(!q||[x.t,x.w,x.s,x.h,th.t,th.g].map(t).join(' ').toLowerCase().includes(q))hits.push(x)}));n+=hits.length;
+  const gh=hits.length&&a.g!==lastG?(lastG=a.g,`<p class="gh">${esc(gtag(a))}</p>`):'';return hits.length?gh+`<h3 style="margin:14px 0 4px"><button class="lnk h" data-area="${a.id}">${esc(a.code)} · ${esc(t(a.name))}</button></h3><p class="hint">${esc(t(a.lead))} · ${src(a,a.p,1)}</p>${hits.map(x=>actRow(a,x,query)).join('')}`:''}).join('');
   $('#res').innerHTML=n?out:`<p class="hint">${L==='ms'?'Tiada padanan. Cuba “kredit” atau “pensyarah”.':'No matches. Try “credit” or “lecturer”.'}</p>`};
  run();let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{query=e.target.value.trim();run()},140)})}
 
@@ -673,6 +752,7 @@ function bindQ(){const re=()=>{$('#mB').innerHTML=quizBody();bindQ()};
 
 function about(){const ms=L==='ms';openM(ms?'Tentang':'About',`<h2>${ms?'Tentang app ini':'About this app'}</h2>
  <p class="lede">${ms?'Kampus AI 2030 ialah projek pembelajaran bebas yang membayangkan Universiti Malaya selepas pelan AI negara dilaksanakan. Ia bukan terbitan rasmi UM, Kementerian Digital atau AI Malaysia.':'Kampus AI 2030 is an independent learning project that imagines Universiti Malaya once the national AI plan is in place. It is not an official publication of UM, the Ministry of Digital or AI Malaysia.'}</p>
+ <h3 style="margin:18px 0 6px">${ms?'Apa maksud I dan E?':'What do I and E mean?'}</h3>${['I','E'].map(g=>`<p><b>${esc(t(GRP[g].n))} (${g}).</b> ${esc(t(GRP[g].d))}</p>`).join('')}<p><a class="src" href="${pg(13)}" target="_blank" rel="noopener">${ms?'Sumber asal: struktur pelan, hlm. 13':'Original source: plan structure, p. 13'} ↗</a></p>
  <h3 style="margin:18px 0 6px">${ms?'Hak cipta dan cara app ini menghormatinya':'Copyright and how this app respects it'}</h3>
  <p>${ms?'Dokumen Pelan Tindakan AI Kebangsaan 2026–2030 ialah hak cipta Kementerian Digital Malaysia (2026). Hak cipta terpelihara.':'The National AI Action Plan 2026–2030 is copyright of the Ministry of Digital Malaysia (2026). All rights reserved.'}</p>
  <ul class="ul">${(ms?['Tiada teks, grafik, rajah atau imej daripada dokumen disalin ke dalam app ini.','Semua huraian ditulis semula dengan ayat sendiri dan disesuaikan dengan konteks UM. Ia ialah tafsiran, bukan kenyataan rasmi.','Ilustrasi kampus dilukis khas untuk app ini.','Setiap bahagian dan tindakan memaut ke halaman asal dalam dokumen rasmi supaya pembaca boleh menyemak sendiri.','Rujuk dokumen rasmi untuk sebarang keputusan, permohonan atau petikan.']:['No text, graphics, diagrams or images from the document are copied into this app.','Every description is written in our own words and adapted to the UM context. It is an interpretation, not an official statement.','The campus illustration was drawn for this app.','Every section and action links to its page in the official document so readers can check for themselves.','Use the official document for any decision, application or citation.']).map(x=>`<li>${x}</li>`).join('')}</ul>
@@ -683,10 +763,36 @@ function about(){const ms=L==='ms';openM(ms?'Tentang':'About',`<h2>${ms?'Tentang
 const OPEN={places,search,you,quiz,about};
 $$('.dock [data-open]').forEach(b=>b.onclick=()=>OPEN[b.dataset.open]());
 
+
+/* ---------- Struktur pelan (label ringkas ditulis sendiri) ---------- */
+const MAP={I:[['Diterajui kerajaan','Government-led',[[1,'Kesihatan','Health'],[2,'Bandar','Cities'],[3,'Perkhidmatan awam','Public services'],[4,'Sektor awam','Public sector'],[5,'Pendidikan tinggi','Higher education'],[6,'Agromakanan','Agrifood'],[7,'Rentas sektor','Cross-sector']]],
+  ['Kerjasama awam-swasta','Public-private',[[8,'Pembuatan','Manufacturing'],[9,'Perladangan','Plantations'],[10,'PMKS','SMEs']]],
+  ['Diterajui industri','Industry-led',[[11,'Utiliti tenaga','Power utilities'],[12,'Minyak dan gas','Oil and gas'],[13,'Kewangan','Finance'],[14,'Telekomunikasi','Telecoms']]]],
+ E:[['Modal insan','Human capital',[[1,'Bakat global','Global talent'],[2,'Kemahiran semula','Reskilling'],[3,'Pendidikan tinggi','Higher education'],[4,'Pelajar sekolah','School students'],[5,'Penjawat awam','Civil servants']]],
+  ['Inovasi dipacu pasaran','Market-driven innovation',[[6,'Hab penyelidikan','Research'],[7,'Zon pertumbuhan','Growth zones'],[8,'Kepercayaan awam','Public trust']]],
+  ['Data dan pengkomputeran','Data and compute',[[9,'Data','Data'],[10,'Pengkomputeran','Compute']]],
+  ['Tadbir urus','Governance',[[11,'Tadbir urus AI','AI governance'],[12,'Penilaian AI','AI assurance'],[13,'Pengelasan AI','AI classification'],[14,'Tadbir urus korporat','Corporate governance']]]]};
+const FOC=new Set(A.map(a=>a.code));
+const tile=(g,[n,ms,en],big)=>{const c=g+n,f=FOC.has(c),a=A.find(x=>x.code===c);return `<button class="tile${f?' on':''}${big?' big':''}" ${f?`data-area="${a.id}"`:`data-off="${c}"`} title="${c}: ${esc(L==='ms'?ms:en)}" aria-label="${c}: ${esc(L==='ms'?ms:en)}${f?(L==='ms'?', fokus app':', app focus'):''}"><b>${c}</b>${big?`<span>${esc(L==='ms'?ms:en)}</span>`:''}</button>`};
+function planStrip(){const ms=L==='ms';$('#plan').innerHTML=`<div class="pl-top"><span class="pl-t">${ms?'Pelan Tindakan AI Kebangsaan 2026–2030':'National AI Action Plan 2026–2030'}</span><button class="pl-b" id="intro">${ms?'Pengenalan':'Introduction'} →</button></div>
+ ${['I','E'].map(g=>`<div class="pl-row"><span class="pl-g">${g}<small>${esc(t(GRP[g].n))}</small></span><div class="pl-tiles">${MAP[g].map(gr=>`<span class="pl-gr">${gr[2].map(x=>tile(g,x)).join('')}</span>`).join('')}</div></div>`).join('')}
+ <p class="pl-k"><i></i>${ms?'Fokus app ini: pendidikan tinggi (ketik untuk buka)':'This app\'s focus: higher education (tap to open)'}</p>`;
+ $('#intro').onclick=intro}
+$('#plan').addEventListener('click',e=>{const a=e.target.closest('[data-area]');if(a){S.tap();area(a.dataset.area);return}const o=e.target.closest('[data-off]');if(o){S.tick();toast(`${o.title}. ${L==='ms'?'Di luar fokus pendidikan tinggi.':'Outside the higher education focus.'}`)}});
+function intro(){const ms=L==='ms';openM(ms?'Pengenalan pelan':'About the plan',`<span class="k">${ms?'Negara AI 2030':'AI Nation 2030'}</span><h2>${ms?'Pelan Tindakan AI Kebangsaan 2026–2030':'National AI Action Plan 2026–2030'}</h2>
+ <p class="lede">${ms?'Pelan lima tahun negara untuk menggunakan AI secara bertanggungjawab demi rakyat, perniagaan dan kerajaan. Diterbitkan oleh Kementerian Digital dan diselaras oleh AI Malaysia.':'The national five-year plan for using AI responsibly for people, business and government. Published by the Ministry of Digital and coordinated by AI Malaysia.'}</p>
+ <div class="flow"><div class="fl"><span class="k">${ms?'Visi':'Vision'}</span><p>${ms?'Negara AI yang inklusif dan mampan.':'An inclusive and sustainable AI nation.'}</p></div><div class="arr">→</div>
+ <div class="fl"><span class="k">${ms?'Sasaran 2030':'2030 targets'}</span><div class="nums"><div><b>Top 10</b><span>${ms?'indeks AI global':'global AI indices'}</span></div><div><b>+1.2</b><span>${ms?'mata peratusan KDNK daripada AI':'GDP percentage points from AI'}</span></div><div><b>300k</b><span>${ms?'pekerjaan baharu berkaitan AI':'new AI-linked jobs'}</span></div></div></div></div>
+ <p class="hint">${ms?'Angka sasaran ialah had atas ("sehingga").':'Target figures are upper bounds ("up to").'} <a class="src" href="${pg(14)}" target="_blank" rel="noopener">${ms?'Sumber asal: hlm.':'Original source: p.'} 14 ↗</a></p>
+ <h3 style="margin:20px 0 6px">${ms?'Dua bahagian utama':'Two main parts'}</h3>
+ ${['I','E'].map(g=>`<div class="struct"><span class="k">${esc(t(GRP[g].n))} (${g})</span><p class="hint">${esc(t(GRP[g].d))}</p>${MAP[g].map(gr=>`<div class="sg"><span class="sgn">${esc(ms?gr[0]:gr[1])}</span><div class="sgt">${gr[2].map(x=>tile(g,x,1)).join('')}</div></div>`).join('')}</div>`).join('')}
+ <p class="pl-k"><i></i>${ms?'Biru: bahagian yang dihuraikan dalam app ini kerana paling berkaitan dengan pendidikan tinggi dan UM.':'Blue: the parts covered in this app because they matter most for higher education and UM.'}</p>
+ <p><a class="src" href="${pg(13)}" target="_blank" rel="noopener">${ms?'Sumber asal: struktur pelan, hlm.':'Original source: plan structure, p.'} 13 ↗</a></p>`)}
+
 function lang(){document.documentElement.lang=L;
  $$('[data-en]').forEach(el=>{if(!el.dataset.ms)el.dataset.ms=el.textContent;el.textContent=L==='en'?el.dataset.en:el.dataset.ms});
  $('#lang').textContent=L==='ms'?'EN':'BM';$('#lang').setAttribute('aria-label',L==='ms'?'Switch to English':'Tukar ke Bahasa Melayu');$('#close').setAttribute('aria-label',L==='ms'?'Tutup':'Close');
- $('#scT').textContent=L==='ms'?'Ilustrasi kampus universiti tahun 2030':'Illustration of a university campus in 2030';sndBtn();pins()}
+ $('#scT').textContent=L==='ms'?'Ilustrasi kampus universiti tahun 2030':'Illustration of a university campus in 2030';sndBtn();pins();planStrip()}
 $('#lang').onclick=()=>{L=L==='ms'?'en':'ms';try{localStorage.setItem('kai-lang',L)}catch(e){}S.tap();lang();if($('#modal').classList.contains('open'))closeM()};
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').classList.add('show')});
