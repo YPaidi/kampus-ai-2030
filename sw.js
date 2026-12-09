@@ -1,5 +1,5 @@
 /* Kampus AI 2030 — service worker: simpan fail untuk kegunaan luar talian */
-const CACHE = 'kampus-ai-v9';
+const CACHE = 'kampus-ai-v10';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
@@ -24,3 +24,4 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(req).then(h => h || fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(req, cp)); return r; }).catch(() => h)));
   }
 });
+ 
