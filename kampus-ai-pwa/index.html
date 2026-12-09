@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampus AI 2030</title>
+<meta name="claude:search" content="Aplikasi web progresif tidak rasmi yang membayangkan kampus Universiti Malaya pada 2030 selepas Pelan Tindakan AI Kebangsaan 2026–2030 dilaksanakan. Ilustrasi kampus dengan titik bernombor membuka pop up yang menunjukkan sasaran, apa perlu dibuat, siapa dan bagaimana bagi setiap bahagian pelan berkaitan pendidikan tinggi (I5, E1, E2, E3, E6, E7, E10), dengan pautan ke halaman asal dokumen rasmi BM dan EN. Semua huraian ditulis semula dengan ayat sendiri. Dwibahasa.">
+<meta name="description" content="Gambaran Universiti Malaya selepas Pelan Tindakan AI Kebangsaan 2026–2030 dilaksanakan: sasaran, apa, siapa dan bagaimana, dengan pautan ke sumber asal.">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: optimis dan tenang, seperti poster pameran universiti; fakta setia kepada pelan.
+   IDEA: satu panorama ilustrasi kampus tahun 2030, selepas pelan dilaksanakan; setiap sudut ialah satu inisiatif.
+   PICTURE: ilustrasi SVG berlapis (langit, bangunan, potongan dewan kuliah dan makmal, plaza penuh orang) dengan titik bernombor yang membuka pop up.
+   COLOUR and TYPE: putih pudar #f7f6f2, kelabu cerah #dfe3e8, biru bayi #9fd3f3, dakwat #1e2a3a; Sora tajuk + Manrope teks.
+   LAYOUT: ilustrasi memenuhi skrin; bar atas nipis; dok bawah membuka pop up untuk tempat, carian, pelan anda, kuiz dan tentang. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6f2,#111722);--card:light-dark(#ffffff,#1c2533);--glass:light-dark(#ffffffd9,#1c2533d9);
+--ink:light-dark(#1e2a3a,#eef3f8);--mute:light-dark(#5b6676,#a7b3c2);--line:light-dark(#dde1e6,#2c3746);
+--baby:#9fd3f3;--baby2:light-dark(#dcf0fc,#23405a);--deep:light-dark(#22679a,#9fd3f3);
+--sky1:light-dark(#bfe3f8,#0e1a2e);--sky2:light-dark(#f7f6f2,#24344c);--sun:light-dark(#fffbe8,#e8eef6);
+--wall:light-dark(#f4f3ef,#cfd6df);--wall2:light-dark(#e3e7ec,#aeb8c5);--wall3:light-dark(#cdd3da,#8996a6);--roof:light-dark(#c3cad3,#6f7c8d);
+--glas1:light-dark(#d6eefb,#ffe9a8);--glas2:light-dark(#8fc8ee,#f3c96b);--int:light-dark(#fbfaf7,#f6efdc);
+--grass:light-dark(#cfe6d2,#33504a);--grass2:light-dark(#b9d9bf,#2a443e);--plaza:light-dark(#ebe8e1,#3a4555);--plaza2:light-dark(#dedad1,#323c4b);
+--leaf:light-dark(#9fcfae,#3f6f60);--leaf2:light-dark(#82bb95,#35604f);--shadow:light-dark(#1e2a3a22,#00000055);
+--sh:0 24px 60px -24px light-dark(#1e2a3a55,#000000aa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:600}h3{font-size:19px;font-weight:600}
+p{margin:0 0 12px}a{color:var(--deep)}
+:focus-visible{outline:3px solid var(--baby);outline-offset:3px;border-radius:6px}
+.app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr}.app>.cap{grid-row:2;grid-column:1;align-self:start;justify-self:start;position:relative;left:auto;top:auto;margin:14px max(3vw,12px)}.app>.stage{grid-row:2;grid-column:1}.swipe{display:none}@media(max-aspect-ratio:4/3){.swipe{display:block;font-weight:700;color:var(--deep)!important}}
+header{display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}
+.brand{display:flex;gap:10px;align-items:center;margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:10px}
+.brand b{font:600 17px/1.1 Sora;display:block}.brand small{color:var(--mute);font-size:13px;font-weight:600}
+.ib{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Manrope;cursor:pointer;display:inline-grid;place-items:center;padding:0 12px}
+.ib svg{width:20px;height:20px}.ib.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.install{display:none}.install.show{display:inline-grid}
+.stage{position:relative;overflow:auto hidden;scrollbar-width:thin;background:linear-gradient(var(--sky1),var(--sky2))}
+.stage svg.scene{display:block;height:100%;width:auto;min-width:100%;}
+@media(min-aspect-ratio:16/9){.stage svg.scene{width:100%;height:auto;min-height:100%}}
+.cap{position:absolute;left:max(3vw,12px);top:14px;max-width:min(430px,80vw);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:var(--sh);pointer-events:none}
+.cap h1{font-size:clamp(20px,2.6vw,28px);font-weight:600}.cap p{font-size:14px;color:var(--mute);margin:6px 0 0}
+.dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);z-index:6;max-width:calc(100vw - 20px);overflow-x:auto}
+.dock button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;min-height:52px;padding:6px 10px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 12px Manrope;cursor:pointer}
+.dock button:hover{background:var(--baby2)}.dock svg{width:22px;height:22px}
+/* scene */
+.pin{cursor:pointer}
+.pin .pulse{fill:#9fd3f3;opacity:.5;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.pin .dot{fill:#1e2a3a;stroke:#fff;stroke-width:3}
+.pin text{fill:#fff;font:700 15px Manrope;text-anchor:middle;pointer-events:none}
+.pin .tag{fill:var(--card);stroke:var(--line)}.pin .tl{fill:var(--ink);font:700 14px Manrope;text-anchor:start}
+.pin:hover .dot,.pin:focus-visible .dot{fill:#22679a}.pin:focus{outline:none}.pin:focus-visible .dot{stroke:#9fd3f3;stroke-width:5}
+.walk{animation:walk 40s linear infinite}.walk.b{animation-duration:55s;animation-direction:reverse}
+@keyframes walk{from{transform:translateX(-120px)}to{transform:translateX(1720px)}}
+.float{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.blink{animation:bl 3s steps(2) infinite}@keyframes bl{50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.walk,.float,.blink,.pin .pulse{animation:none}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:#0f172a55;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal.open{display:flex}
+@media(min-width:760px){.modal{align-items:center}}
+.sheet{width:min(860px,100%);max-height:min(90vh,900px);overflow:auto;background:var(--card);border-radius:24px 24px 0 0;box-shadow:var(--sh);animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:760px){.sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet .hd{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.sheet .hd span{font-weight:700;font-size:14px;color:var(--mute)}
+.sheet .bd{padding:22px clamp(18px,4vw,32px) 28px}
+.zoom{display:block;width:100%;height:auto;aspect-ratio:16/7;border-radius:18px;background:linear-gradient(var(--sky1),var(--sky2));margin-bottom:18px}
+.k{font-size:13px;font-weight:700;color:var(--deep);display:block;margin-bottom:6px}
+.lede{font-size:17px;color:var(--mute)}
+.vis{background:var(--baby2);border-radius:16px;padding:14px 18px;margin:14px 0 20px}
+.vis p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin:0 0 16px}.meta b{color:var(--ink)}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.act .n{grid-row:span 3;width:40px;height:40px;border-radius:12px;background:var(--baby2);display:grid;place-items:center;font:600 12px Sora;color:var(--deep)}
+.act h4{margin:0;font:600 16px/1.3 Sora}.act p{margin:0;color:var(--mute);font-size:15px}
+.act a{font-size:13px;font-weight:700}
+.act mark{background:var(--baby);color:#1e2a3a;border-radius:3px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:700 15px Manrope;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.places{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.place{display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:600 15px Manrope}
+.place svg{flex:none;width:86px;height:52px;border-radius:10px;background:linear-gradient(var(--sky1),var(--sky2))}
+.place:hover{border-color:var(--baby)}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:12px 0 8px}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font:500 16px Manrope;min-height:48px;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Manrope;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#5aa9dd}.chk.done span{text-decoration:line-through;color:var(--mute)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--baby);transition:width .4s}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;min-height:52px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Manrope;cursor:pointer}
+.opt.ok{background:#d6f3e4;border-color:#3f9a6b;color:#123a26}.opt.no{background:#fde2e2;border-color:#c25454;color:#4a1414}
+.big{font:600 52px/1 Sora;color:var(--deep)}
+.hint{font-size:13px;color:var(--mute)}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-10px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:30}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.brand small{display:none}.dock{gap:0;padding:4px}.dock button{min-width:0;flex:1 1 0;padding:6px 4px;font-size:11px}.cap{top:10px;padding:10px 14px}}
+
+/* empat soalan: sasaran, apa, siapa, bagaimana */
+.q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+@media(max-width:560px){.q4{grid-template-columns:1fr}}
+.q4 .q{position:relative;padding:14px 16px 12px 52px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.q4 .q svg{position:absolute;left:14px;top:14px;width:26px;height:26px;color:var(--deep)}
+.q4 .q p{margin:0;font-size:15px}
+.q4 .q-g{background:var(--baby2)}
+details.act{display:block;padding:0;border-top:1px solid var(--line)}
+details.act summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 0;cursor:pointer}
+details.act summary::-webkit-details-marker{display:none}
+details.act summary::after{content:'+';font:600 20px Sora;color:var(--deep);width:28px;text-align:center}
+details.act[open] summary::after{content:'–'}
+details.act .n{grid-row:auto}
+details.act .tt{display:flex;flex-direction:column;gap:2px}
+details.act dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0 0 10px 54px;font-size:15px}
+@media(max-width:560px){details.act dl{margin-left:0;grid-template-columns:1fr;gap:2px}details.act dd{margin-bottom:8px}}
+details.act dt{font-weight:700;color:var(--deep);display:flex;gap:6px;align-items:center;white-space:nowrap}
+details.act dt svg{width:18px;height:18px}
+details.act dd{margin:0}
+details.act .src{display:inline-block;margin:0 0 14px 54px}
+@media(max-width:560px){details.act .src{margin-left:0}}
+.src{font-size:13px;font-weight:700}
+.lnk{background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:700;color:var(--deep);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk.h{font:600 19px Sora;text-decoration:none;text-align:left}
+.ul{margin:0 0 12px;padding-left:20px}.ul li{margin:4px 0}
+
+/* bingkai pendek (cth. benam dalam Google Sites): beri ruang minimum dan benarkan skrol */
+@media(max-height:520px){html,body{height:auto;overflow:auto}.app{position:relative;inset:auto;height:620px}.dock{position:absolute;top:548px;bottom:auto}.cap{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjc3ODg2OTkzLTQyOTUtNGJjOC1iY2UyLWU2MmI0Njg3NTdkNwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoPCjeaXbrZHb38byRDt062QAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6N2ZjNmE0MTMtZTBjZC00NTNmLWI5NDItMzA5YWFkN2Q2Yjc0bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaB2qSeQoREzBQKXVVHRBjdgAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYILAoZ9REiUytS74zjYzpBAx2/t79noAS6PVyHNs97DJtpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2hX/cqR83GhrBkR6CVeYQiOAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggIJz739HZ2bYyQwYDNpOYwIsgcawmZuNgEbhstYWtP9hkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo3Nzg4Njk5My00Mjk1LTRiYzgtYmNlMi1lNjJiNDY4NzU3ZDcvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDozY2ZjZGI3Yi0yODE3LTQwZGQtYjBkNC03ZWZmOTg3YWI4YWFyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggsChn1ESJTK1LvjONjOkEDHb+3v2egBLo9XIc2z3sMm2iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIPF/aczsXAIldA10FCjhnlgTbbkF1ifyZhWIUET5hC0womN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIKpC1VPC+oIm5ZcigGq1GWU9KXCrX94X3rHZW+B2UefAdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt=""><div><b>Kampus AI 2030</b><small data-en="Universiti Malaya and the National AI Action Plan">Universiti Malaya dan Pelan Tindakan AI Kebangsaan</small></div></div>
+  <button class="ib install" id="inst" data-en="Install">Pasang</button>
+  <button class="ib" id="snd" aria-pressed="true"></button>
+  <button class="ib pri" id="lang">EN</button>
+</header>
+<main class="stage" id="stage">
+  <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="scT"><title id="scT">Ilustrasi kampus universiti tahun 2030</title><g id="world"></g><g id="pins"></g></svg>
+  </main>
+  <div class="cap"><h1 data-en="UM in 2030, after the AI plan">UM pada 2030, selepas pelan AI</h1><p data-en="An imagined Universiti Malaya once the national plan is in place. Tap a numbered point to see the target, what to do, who and how.">Gambaran Universiti Malaya setelah pelan negara dilaksanakan. Ketik titik bernombor untuk melihat sasaran, apa, siapa dan bagaimana.</p><p class="swipe" data-en="Swipe sideways to explore the whole campus.">Leret ke tepi untuk meneroka seluruh kampus.</p></div>
+</div>
+<nav class="dock" aria-label="Menu">
+  <button data-open="places"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-en="Places">Tempat</span></button>
+  <button data-open="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-en="Actions">Tindakan</span></button>
+  <button data-open="you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="For you">Untuk anda</span></button>
+  <button data-open="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".8" fill="currentColor"/><circle cx="12" cy="12" r="10"/></svg><span data-en="Quiz">Kuiz</span></button>
+  <button data-open="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-en="About">Tentang</span></button>
+</nav>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="sheet"><div class="hd"><span id="mT"></span><button class="ib" id="close" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="bd" id="mB"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* Sumber asal: dokumen rasmi versi V.180826, dipaut dari ai.gov.my. BM dan EN mempunyai penomboran halaman yang sama. */
+const SRC={ms:'https://strapi.naio.okie.my/uploads/Negara_AI_2030_Pelan_Tindakan_AI_Kebangsaan_2026_2030_BM_V_180826_28c3a5894d.pdf',en:'https://strapi.naio.okie.my/uploads/AI_Nation_2030_National_AI_Action_Plan_2026_2030_EN_V_180826_ddf0221683.pdf'};
+/* Label = nombor halaman bercetak. Fail PDF ada 2 halaman tanpa nombor di hadapan, jadi halaman fail = bercetak + 2.
+   ?hlm= menjadikan setiap pautan alamat yang berbeza, supaya tab PDF yang sudah terbuka dimuat semula dan melompat ke halaman. */
+const OFF=2,PDF=()=>SRC[L==='ms'?'ms':'en'];
+const pg=n=>PDF()+'?hlm='+n+'#page='+(n+OFF);
+let L='ms';try{L=localStorage.getItem('kai-lang')||'ms'}catch(e){}
+const t=x=>Array.isArray(x)?x[L==='ms'?0:1]:x;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Bunyi: hanya bila klik ---------- */
+const S={ctx:null,on:store.get('kai-snd',true),
+ init(){if(this.ctx)return;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();this.m=this.ctx.createGain();this.m.gain.value=.6;this.m.connect(this.ctx.destination)}catch(e){this.ctx=null}},
+ tone(f,d,type='sine',v=.08,f2,delay=0){if(!this.on)return;this.init();const c=this.ctx;if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});
+  const o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+delay+.01;o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(this.m);o.start(t0);o.stop(t0+d+.02)},
+ tap(){this.tone(880,.16,'sine',.09);this.tone(1320,.26,'sine',.06,null,.05)},
+ open(){this.tone(523,.22,'sine',.07);this.tone(784,.3,'sine',.06,null,.06);this.tone(1047,.4,'sine',.05,null,.12)},
+ close(){this.tone(700,.18,'sine',.06,420)},
+ good(){[660,830,990,1320].forEach((f,i)=>this.tone(f,.25,'sine',.07,null,i*.07))},
+ bad(){this.tone(330,.32,'triangle',.07,220)},
+ tick(){this.tone(1200,.07,'square',.02)}};
+const ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';
+function sndBtn(){$('#snd').innerHTML=S.on?ICON_ON:ICON_OFF;$('#snd').setAttribute('aria-pressed',S.on);$('#snd').setAttribute('aria-label',L==='ms'?(S.on?'Matikan bunyi':'Hidupkan bunyi'):(S.on?'Mute sound':'Turn sound on'))}
+$('#snd').onclick=()=>{S.on=!S.on;store.set('kai-snd',S.on);sndBtn();if(S.on)S.tap()};
+
+/* Semua huraian di bawah ditulis semula dengan ayat sendiri dan disesuaikan dengan konteks Universiti Malaya (UM).
+   Tiada teks, grafik atau imej disalin daripada dokumen pelan. Nombor halaman = nombor tercetak pada halaman. */
+const A=[
+{id:'i5',code:'I5',src:['I5 Pendidikan: Pembelajaran yang Disesuaikan untuk Pendidikan Tinggi','I5 Education: Personalised Learning for Tertiary Education'],name:['Belajar ikut acuan sendiri','Learning that fits each student'],p:34,
+ lead:['Kementerian Pendidikan Tinggi (KPT)','Ministry of Higher Education (MOHE)'],
+ goal:['Menjelang 2030, pengalaman belajar di UM menyesuaikan diri dengan setiap pelajar, dan cara UM melakukannya boleh dijadikan contoh oleh universiti lain di rantau ini.','By 2030, learning at UM adapts to each student, and the way UM does it can serve as an example for other universities in the region.'],
+ what:['Bina asas data pembelajaran yang kemas, kemudian gunakan AI untuk menyesuaikan bahan kursus dan memberi nasihat akademik serta kerjaya yang lebih peribadi.','Build a tidy learning-data foundation, then use AI to adapt course material and give more personal academic and career advice.'],
+ who:['KPT menyelaras di peringkat negara. Di UM: pengurusan akademik, pasukan sistem pembelajaran dalam talian, pusat teknologi maklumat, pensyarah kursus STEM dan penasihat akademik. Penyedia teknologi luar membekalkan model dan platform.','MOHE coordinates nationally. At UM: academic management, the online learning system team, the IT centre, STEM course lecturers and academic advisers. Outside technology providers supply models and platforms.'],
+ how:['Mula secara kecil dengan beberapa kursus STEM, ukur kesannya, kemudian luaskan ke fakulti lain. Data pelajar dilindungi dengan persetujuan yang jelas dan semakan etika.','Start small with a few STEM courses, measure the effect, then widen to other faculties. Student data is protected with clear consent and ethics review.'],
+ th:[{t:['Tiga fasa pelaksanaan','Three delivery phases'],g:['Setiap pelajar UM mendapat bahan dan bimbingan yang sesuai dengan kekuatannya.','Every UM student gets material and guidance that suits their strengths.'],a:[
+  {t:['Fasa 1: Mulakan dengan kursus STEM','Phase 1: Start with STEM courses'],p:35,
+   w:['Sediakan alat bantu AI dalam kursus sains, matematik dan kejuruteraan sambil mengumpul data pembelajaran yang tersusun.','Provide AI helper tools in science, maths and engineering courses while gathering well-organised learning data.'],
+   s:['Fakulti STEM di UM, pasukan sistem pembelajaran dalam talian dan pusat teknologi maklumat.','UM STEM faculties, the online learning system team and the IT centre.'],
+   h:['Pilih beberapa kursus perintis, tetapkan data yang benar-benar perlu, dan nilai kesannya selepas satu semester.','Pick a few pilot courses, decide which data is truly needed, and review the effect after one semester.']},
+  {t:['Fasa 2: Bahan yang menyesuaikan diri','Phase 2: Material that adapts'],p:35,
+   w:['Bahan kursus berubah mengikut kemajuan dan tahap penglibatan setiap pelajar.','Course material changes with each student\'s progress and level of engagement.'],
+   s:['Pensyarah kursus, pereka pembelajaran dan penganalisis data di UM.','Course lecturers, learning designers and data analysts at UM.'],
+   h:['Sambungkan platform adaptif kepada sistem pembelajaran sedia ada, latih pensyarah membaca analitik pembelajaran, dan semak cadangan sistem supaya adil.','Connect adaptive platforms to the existing learning system, train lecturers to read learning analytics, and check the system\'s suggestions for fairness.']},
+  {t:['Fasa 3: Bimbingan pelajar secara menyeluruh','Phase 3: Whole-student guidance'],p:35,
+   w:['AI membantu pelajar memilih laluan akademik dan kerjaya yang paling sepadan dengan minat dan kekuatan mereka.','AI helps students choose the academic and career route that best matches their interests and strengths.'],
+   s:['Penasihat akademik, Pusat Kerjaya dan bahagian hal ehwal pelajar UM.','UM academic advisers, the Career Centre and student affairs.'],
+   h:['Himpunkan maklumat akademik dan kerjaya dalam satu paparan nasihat. Keputusan akhir tetap dibuat bersama penasihat manusia.','Bring academic and career information into one advice view. The final choice is still made with a human adviser.']}]}]},
+
+{id:'e3',code:'E3',src:['E3 Pendidikan Tinggi Berteraskan AI','E3 AI-Centric Higher Education'],name:['AI di teras pengajian','AI at the heart of study'],p:62,
+ lead:['Kementerian Pendidikan Tinggi (KPT)','Ministry of Higher Education (MOHE)'],
+ goal:['Lebih ramai pelajar UM mempelajari AI, pensyarah lebih yakin mengajar dengannya, dan lebih banyak tempat latihan industri serta perantisan dalam bidang AI. Setiap graduan keluar dengan kefasihan AI asas.','More UM students learning AI, lecturers more confident teaching with it, and more industry placements and apprenticeships in AI fields. Every graduate leaves with basic AI fluency.'],
+ what:['Ubah cara universiti melihat AI: masukkan AI ke dalam kurikulum semua bidang, kuatkan kemahiran pensyarah, kongsi kemudahan pengkomputeran, dan perbanyak pembelajaran bersama industri, dengan nilai kemanusiaan dan AI bertanggungjawab sebagai panduan.','Change how the university sees AI: build AI into the curriculum of every field, raise lecturer skills, share computing facilities, and do more learning with industry, guided by human values and responsible AI.'],
+ who:['KPT menerajui dan MQA menetapkan standard. Di UM: pengurusan akademik tertinggi, jawatankuasa kurikulum fakulti, unit pembangunan akademik, pensyarah, unit latihan industri dan rakan syarikat.','MOHE leads and MQA sets standards. At UM: top academic management, faculty curriculum committees, the academic development unit, lecturers, the industrial training unit and partner companies.'],
+ how:['Gubal dasar AI universiti, semak semula program, guna laluan akreditasi yang lebih pantas untuk kursus baharu, latih pensyarah secara berstruktur, dan jadikan projek industri sebahagian daripada penilaian pelajar.','Set a university AI policy, review programmes, use the faster accreditation route for new courses, train lecturers in a structured way, and make industry projects part of student assessment.'],
+ th:[{t:['Jadikan AI sebahagian kurikulum','Make AI part of the curriculum'],g:['Semua graduan UM fasih AI asas, dan bilangan pakar AI terus bertambah.','All UM graduates have basic AI fluency, and the number of AI specialists keeps growing.'],a:[
+  {t:['Dasar AI untuk pendidikan tinggi','An AI policy for higher education'],p:63,
+   w:['Satu kerangka dasar yang mengatur penggunaan AI dalam pengajaran, akreditasi, pentadbiran dan etika.','One policy framework that governs AI use in teaching, accreditation, administration and ethics.'],
+   s:['KPT menggubal kerangka nasional; UM menterjemahkannya ke dalam dasar dan garis panduan universiti.','MOHE drafts the national framework; UM turns it into university policy and guidelines.'],
+   h:['Bandingkan garis panduan AI UM yang sedia ada dengan kerangka nasional dan isi jurangnya, contohnya peraturan penggunaan AI dalam tugasan dan peperiksaan.','Compare UM\'s current AI guidelines with the national framework and fill the gaps, for example rules on AI use in assignments and exams.']},
+  {t:['Akreditasi kursus AI yang lebih cepat','Faster accreditation for AI courses'],p:63,
+   w:['Kursus AI baharu dan elektif modular boleh diluluskan lebih cepat, berpandukan standard AI MQA.','New AI courses and modular electives can be approved sooner, guided by MQA\'s AI standards.'],
+   s:['MQA dan KPT; di UM, jawatankuasa kurikulum dan fakulti yang mencadangkan kursus.','MQA and MOHE; at UM, the curriculum committees and faculties proposing the courses.'],
+   h:['Reka kursus mengikut standard AI MQA sejak awal supaya layak untuk laluan pantas, dan rancang kitaran kemas kini yang tetap.','Design courses to MQA\'s AI standards from the start so they qualify for the fast route, and plan a regular update cycle.']},
+  {t:['Kurikulum disegarkan dengan AI','Curriculum refreshed with AI'],p:63,
+   w:['Program sedia ada dikemas kini supaya pelajar menggunakan AI secara praktikal, beretika dan bertanggungjawab.','Existing programmes are updated so students use AI in practical, ethical and responsible ways.'],
+   s:['Ketua program dan pensyarah di setiap fakulti UM, bukan hanya fakulti sains komputer.','Programme heads and lecturers in every UM faculty, not only computer science.'],
+   h:['Tawarkan elektif AI modular merentas bidang, misalnya AI untuk undang-undang, perubatan, perniagaan atau bahasa, dan kongsi modul yang berjaya antara fakulti.','Offer modular AI electives across fields, such as AI for law, medicine, business or languages, and share modules that work between faculties.']},
+  {t:['Institusi perintis AI','Pioneer AI institutions'],p:63,
+   w:['Beberapa institusi dan fakulti dipilih menjadi pusat kecemerlangan yang mencuba amalan baharu dan menyebarkannya.','Selected institutions and faculties become centres of excellence that try new practices and spread them.'],
+   s:['KPT memilih; UM dan fakulti-fakultinya boleh menjadi calon.','MOHE selects; UM and its faculties can be candidates.'],
+   h:['Kumpul bukti amalan AI yang berkesan di UM, dokumentasikan hasilnya, dan bersedia membimbing universiti lain.','Gather evidence of AI practice that works at UM, document the results, and be ready to guide other universities.']}]},
+ {t:['Kuatkan pensyarah','Strengthen lecturers'],g:['Pensyarah UM yakin mengajar tentang AI dan menggunakan AI dalam pengajaran.','UM lecturers are confident teaching about AI and teaching with it.'],a:[
+  {t:['Mobiliti dan fellowship AI untuk pensyarah','AI mobility and fellowships for lecturers'],p:63,
+   w:['Pensyarah mendapat latihan lanjutan dan penempatan di makmal penyelidikan atau syarikat AI yang terkemuka.','Lecturers get advanced training and attachments at leading AI research labs or companies.'],
+   s:['KPT dan rakan industri; di UM, pengurusan fakulti dan pensyarah yang berminat.','MOHE and industry partners; at UM, faculty management and interested lecturers.'],
+   h:['Rancang sabatikal atau penempatan pendek yang berfokus AI, dengan hasil yang jelas untuk dibawa pulang ke bilik kuliah.','Plan AI-focused sabbaticals or short attachments with clear outcomes to bring back to the lecture room.']},
+  {t:['Latihan kemahiran AI untuk pensyarah','AI skills training for lecturers'],p:63,
+   w:['Bootcamp yang berstruktur, laluan pensijilan dan rangkaian rakan sejawat untuk pensyarah.','Structured bootcamps, certification routes and peer networks for lecturers.'],
+   s:['Unit pembangunan akademik UM bersama penyedia latihan.','UM\'s academic development unit with training providers.'],
+   h:['Sediakan bengkel berperingkat dari asas hingga lanjutan, iktiraf sijil dalam penilaian prestasi, dan wujudkan komuniti amalan AI.','Run tiered workshops from basic to advanced, count certificates in performance reviews, and start an AI community of practice.']},
+  {t:['Makmal AI maya untuk semua','A virtual AI lab for everyone'],p:63,
+   w:['Akses bersama kepada kuasa pengkomputeran, set data pilihan dan ruang ujian AI untuk pengajaran dan eksperimen.','Shared access to computing power, selected datasets and AI test spaces for teaching and experiments.'],
+   s:['Disediakan di peringkat nasional; digunakan oleh pensyarah dan pelajar UM.','Provided nationally; used by UM lecturers and students.'],
+   h:['Gunakan makmal maya untuk tugasan kelas supaya pelajar tidak bergantung pada komputer peribadi, dan cari dana bersama apabila perlu.','Use the virtual lab for class work so students need not rely on personal computers, and seek co-funding when needed.']}]},
+ {t:['Belajar bersama industri','Learn alongside industry'],g:['Lebih banyak penempatan dan perantisan AI untuk pelajar UM.','More AI placements and apprenticeships for UM students.'],a:[
+  {t:['Klinik AI universiti-industri','University-industry AI clinics'],p:64,
+   w:['Syarikat membawa masalah sebenar untuk projek tahun akhir dan pembelajaran berasaskan kes.','Companies bring real problems for final-year projects and case-based learning.'],
+   s:['Fakulti UM, penyelaras projek tahun akhir dan rakan industri.','UM faculties, final-year project coordinators and industry partners.'],
+   h:['Kumpul senarai masalah daripada syarikat setiap semester, padankan dengan kumpulan pelajar, dan kongsi bahan kes secara terbuka supaya boleh diguna semula.','Collect problems from companies every semester, match them to student teams, and share the case material openly so it can be reused.']},
+  {t:['Latihan industri dan perantisan AI','AI internships and apprenticeships'],p:64,
+   w:['Lebih banyak penempatan berstruktur di syarikat tempatan dan antarabangsa yang bergantung pada AI dalam operasinya.','More structured placements at local and international firms that depend on AI in their operations.'],
+   s:['Unit latihan industri dan Pusat Kerjaya UM, bersama majikan.','UM\'s industrial training unit and Career Centre, with employers.'],
+   h:['Gunakan platform padanan industri-akademia kebangsaan, dan tetapkan hasil pembelajaran AI yang jelas bagi setiap penempatan.','Use the national industry-academia matching platform, and set clear AI learning outcomes for every placement.']}]}]},
+
+{id:'e6',code:'E6',src:['E6 Hab Penyelidikan AI (Research Foundry)','E6 Research Foundry'],name:['Dari makmal ke pasaran','From lab to market'],p:68,
+ lead:['Kementerian Sains, Teknologi dan Inovasi (MOSTI)','Ministry of Science, Technology and Innovation (MOSTI)'],
+ goal:['Penyelidikan AI UM yang dipandu keperluan sebenar sampai ke pasaran sebagai produk, lesen atau syarikat terbitan.','UM AI research shaped by real needs reaches the market as products, licences or spin-off companies.'],
+ what:['Selaraskan dana, kepakaran dan infrastruktur supaya penyelidikan berasaskan misi bergerak lancar dari idea, ke bukti konsep, ke perlindungan harta intelek dan akhirnya pengkomersialan.','Line up funding, expertise and infrastructure so mission-based research moves smoothly from idea, to proof of concept, to intellectual property protection and finally to market.'],
+ who:['MOSTI menerajui. Empat pihak bekerjasama: industri, universiti, kerajaan dan pasaran. Di UM: penyelidik, kumpulan penyelidikan AI, pejabat penyelidikan, serta pejabat inovasi dan pengkomersialan.','MOSTI leads. Four parties work together: industry, universities, government and the market. At UM: researchers, AI research groups, the research office, and the innovation and commercialisation office.'],
+ how:['Pilih masalah sebenar bersama industri, gunakan sumber terbuka dan pengkomputeran dikongsi, lindungi harta intelek lebih awal, dan gunakan perkhidmatan pemindahan teknologi sehenti.','Pick real problems with industry, use open resources and shared computing, protect intellectual property early, and use the one-stop technology transfer service.'],
+ th:[{t:['Dana yang diselaraskan','Aligned funding'],g:['Dana penyelidikan AI tertumpu pada masalah yang paling memberi kesan.','AI research funding focuses on the problems with the most impact.'],a:[
+  {t:['AI sebagai cabaran utama penyelidikan negara','AI as a top national research challenge'],p:69,
+   w:['AI dijadikan keutamaan penyelidikan negara, dan kes guna yang paling berimpak ditentukan bersama industri dan akademia.','AI becomes a national research priority, and the highest-impact use cases are chosen with industry and academia.'],
+   s:['MOSTI, syarikat dan universiti, termasuk penyelidik UM.','MOSTI, companies and universities, including UM researchers.'],
+   h:['Selaraskan cadangan geran UM dengan tema cabaran nasional dan libatkan rakan industri sejak cadangan mula ditulis.','Align UM grant proposals with national challenge themes and involve industry partners from the first draft.']},
+  {t:['Sejajar dengan misi RMK-13','Aligned with RMK-13 missions'],p:69,
+   w:['Inisiatif penyelidikan AI disusun mengikut program penyelidikan berasaskan misi dalam Rancangan Malaysia Ketiga Belas.','AI research initiatives are arranged around the mission-based research programmes of the Thirteenth Malaysia Plan.'],
+   s:['MOSTI dan pejabat penyelidikan universiti.','MOSTI and university research offices.'],
+   h:['Petakan projek AI UM kepada misi RMK-13 supaya lebih jelas sumbangannya dan lebih mudah mendapat dana.','Map UM AI projects to RMK-13 missions so their contribution is clear and funding is easier to win.']}]},
+ {t:['Penyelidikan gunaan secara bersama','Applied research done together'],g:['Lebih banyak projek AI universiti yang menyelesaikan masalah sebenar.','More university AI projects that solve real problems.'],a:[
+  {t:['Konsortium AI diterajui industri','Industry-led AI consortia'],p:69,
+   w:['Kumpulan syarikat, universiti dan agensi bergabung untuk memacu penyelidikan gunaan dan pengkomersialan.','Groups of companies, universities and agencies join forces to drive applied research and commercialisation.'],
+   s:['Syarikat, agensi dan universiti seperti UM.','Companies, agencies and universities such as UM.'],
+   h:['UM menyertai konsortium dalam bidang kekuatannya dan berkongsi data serta kepakaran melalui perjanjian yang jelas.','UM joins consortia in its areas of strength and shares data and expertise under clear agreements.']},
+  {t:['Kepakaran universiti untuk masalah rakyat','University expertise for everyday problems'],p:69,
+   w:['Pakar universiti digerakkan untuk menyelesaikan masalah yang dekat dengan kehidupan rakyat.','University experts are mobilised to solve problems close to people\'s daily lives.'],
+   s:['Penyelidik UM daripada pelbagai bidang.','UM researchers from many fields.'],
+   h:['Pilih isu tempatan, contohnya kesihatan, pengangkutan atau bandar, dan bentuk pasukan rentas fakulti untuk menanganinya.','Pick local issues such as health, transport or cities, and form cross-faculty teams to tackle them.']},
+  {t:['Hab kepakaran AI di universiti','AI expertise hubs at universities'],p:69,
+   w:['Universiti terpilih diberi peranan sebagai pusat kecemerlangan dan hab kepakaran AI.','Selected universities take on the role of centres of excellence and AI expertise hubs.'],
+   s:['Kerajaan memilih; UM boleh menjadi calon.','Government selects; UM can be a candidate.'],
+   h:['Himpunkan kumpulan penyelidikan AI di UM di bawah satu hala tuju yang jelas dan satu pintu masuk untuk rakan luar.','Bring UM\'s AI research groups under one clear direction and one front door for outside partners.']},
+  {t:['Projek berasaskan masalah','Problem-first projects'],p:69,
+   w:['Projek bersasar yang bermula daripada kes guna AI yang praktikal.','Targeted projects that start from practical AI use cases.'],
+   s:['Penyelidik UM dan rakan industri.','UM researchers and industry partners.'],
+   h:['Mulakan dengan masalah yang boleh diukur, tetapkan sasaran prototaip dalam tempoh tertentu, dan nilai hasil bersama pengguna.','Start with a measurable problem, set a prototype target within a fixed time, and review results with users.']}]},
+ {t:['Sumber terbuka dan pengkomputeran','Open resources and computing'],g:['Hasil penyelidikan boleh diulang dan dikongsi.','Research results can be repeated and shared.'],a:[
+  {t:['Gedung sumber penyelidikan AI nasional','A national AI research resource store'],p:69,
+   w:['Repositori terbuka untuk kod, set data, penanda aras dan panduan amalan terbaik.','An open repository for code, datasets, benchmarks and good-practice guides.'],
+   s:['Agensi penyelidikan dan universiti, termasuk UM.','Research agencies and universities, including UM.'],
+   h:['UM menyumbang dan menggunakan kod serta set data yang boleh dikongsi, dengan lesen penggunaan yang jelas.','UM contributes and uses shareable code and datasets, with clear usage licences.']},
+  {t:['Kuasa pengkomputeran AI dikongsi','Shared AI computing power'],p:69,
+   w:['Akses kepada kuasa pengkomputeran melalui makmal AI maya kebangsaan.','Access to computing power through the national virtual AI lab.'],
+   s:['Penyelidik dan pelajar pascasiswazah UM.','UM researchers and postgraduate students.'],
+   h:['Mohon peruntukan masa pengkomputeran untuk projek besar dan rancang penggunaannya mengikut jadual.','Apply for computing time for large projects and plan its use on a schedule.']}]},
+ {t:['Kerjasama antarabangsa','International partnerships'],g:['Penyelidik UM bekerja bersama rakan dari negara peneraju AI.','UM researchers work with partners from leading AI countries.'],a:[
+  {t:['Rakan penyelidikan global','Global research partners'],p:70,
+   w:['Kerajaan berunding dengan negara peneraju AI untuk membuka peluang perkongsian penyelidikan.','Government negotiates with leading AI countries to open research partnerships.'],
+   s:['Kerajaan; universiti seperti UM sebagai pelaksana.','Government; universities such as UM carry out the work.'],
+   h:['Sertai seruan penyelidikan bersama, program mobiliti dan penerbitan bersama yang terhasil daripada perjanjian ini.','Join the joint research calls, mobility schemes and co-publications that come out of these agreements.']},
+  {t:['Malaysia sebagai pangkalan AI ASEAN','Malaysia as an ASEAN AI base'],p:70,
+   w:['Malaysia diletakkan sebagai pangkalan penyelidikan AI di rantau ASEAN.','Malaysia is positioned as an AI research base in the ASEAN region.'],
+   s:['Kerajaan, misi diplomatik dan universiti.','Government, diplomatic missions and universities.'],
+   h:['UM boleh menjadi tuan rumah projek, makmal dan penyelidik serantau.','UM can host regional projects, labs and researchers.']}]},
+ {t:['Pengkomersialan','Getting to market'],g:['Lebih banyak lesen dan syarikat terbitan daripada penyelidikan AI.','More licences and spin-offs from AI research.'],a:[
+  {t:['Perlindungan harta intelek untuk AI','Intellectual property protection for AI'],p:70,
+   w:['Undang-undang harta intelek dikemas kini untuk AI, garis panduan yang lebih longgar untuk tujuan ujian, dan laluan pantas khusus AI.','IP law is updated for AI, with looser guidelines for testing and an AI-specific fast track.'],
+   s:['Kerajaan; penyelidik dan pejabat harta intelek universiti mendapat manfaat.','Government; researchers and university IP offices benefit.'],
+   h:['Beri taklimat kepada penyelidik UM tentang harta intelek AI dan failkan perlindungan lebih awal.','Brief UM researchers on AI intellectual property and file protection earlier.']},
+  {t:['Pejabat pemindahan teknologi sehenti','A one-stop technology transfer office'],p:70,
+   w:['Pejabat pemindahan teknologi universiti disatukan sebagai perkhidmatan sehenti untuk lesen dan perjanjian syarikat terbitan.','University technology transfer offices are joined into one one-stop service for licences and spin-off agreements.'],
+   s:['Badan penyelaras nasional bersama pejabat inovasi dan pengkomersialan UM.','A national coordinating body with UM\'s innovation and commercialisation office.'],
+   h:['Gunakan templat dan khidmat sehenti untuk mempercepat lesen dan penubuhan syarikat terbitan dari UM.','Use the shared templates and one-stop service to speed up licences and spin-offs from UM.']}]}]},
+
+{id:'e1',code:'E1',src:['E1 Rangkaian Bakat Global','E1 Global Talent Network'],name:['Bakat AI dari seluruh dunia','AI talent from around the world'],p:58,
+ lead:['Kementerian Sumber Manusia (KESUMA) dan TalentCorp','Ministry of Human Resources and TalentCorp'],
+ goal:['Satu kohort awal pakar AI menjelang 2028, kemudian bilangan yang jauh lebih besar menjelang 2030.','A first cohort of AI experts by 2028, then far larger numbers by 2030.'],
+ what:['Tarik pakar AI rakyat Malaysia di luar negara dan pakar antarabangsa, sama ada dari jauh atau di sini, sambil membina bakat tempatan untuk jangka panjang.','Attract Malaysian AI experts abroad and international experts, remotely or on site, while building local talent for the long term.'],
+ who:['KESUMA dan TalentCorp menerajui, dengan Imigresen dan KPT. Di UM: pengambilan staf akademik, pejabat antarabangsa, rangkaian alumni, penyelidik dan pelajar pascasiswazah.','The Ministry of Human Resources and TalentCorp lead, with Immigration and MOHE. At UM: academic hiring, the international office, alumni networks, researchers and postgraduate students.'],
+ how:['Gunakan insentif, pas khas dan sokongan perpindahan untuk pakar; hantar bakat tempatan menimba pengalaman dan pastikan mereka menyumbang semula.','Use incentives, special passes and relocation support for experts; send local talent to gain experience and make sure they give back.'],
+ th:[{t:['Dapatkan pakar dari luar','Bring in outside experts'],g:['Lebih ramai pakar AI menyumbang kepada ekosistem Malaysia.','More AI experts contribute to Malaysia\'s ecosystem.'],a:[
+  {t:['Rangkaian pakar AI diaspora','A diaspora AI expert network'],p:59,
+   w:['Pangkalan data pakar AI rakyat Malaysia di luar negara dan kempen untuk mengajak mereka menyumbang.','A database of Malaysian AI experts abroad and campaigns inviting them to contribute.'],
+   s:['TalentCorp; UM melalui rangkaian alumni.','TalentCorp; UM through its alumni network.'],
+   h:['Kenal pasti alumni UM yang pakar AI di luar negara dan jemput mereka sebagai profesor pelawat atau penyelia bersama.','Find UM alumni who are AI experts abroad and invite them as visiting professors or co-supervisors.']},
+  {t:['Trek khas bakat AI','A special AI talent track'],p:59,
+   w:['Laluan khas di bawah program bakat sedia ada untuk pakar diaspora dan global, dengan insentif lebih baik dan peranan yang fleksibel.','A special route under an existing talent programme for diaspora and global experts, with better incentives and flexible roles.'],
+   s:['TalentCorp dan agensi berkaitan.','TalentCorp and related agencies.'],
+   h:['Fakulti UM yang mengambil pakar boleh merujuk trek ini untuk tawaran yang lebih menarik.','UM faculties hiring experts can use this track to make stronger offers.']},
+  {t:['Pas kediaman digital','A digital residency pass'],p:59,
+   w:['Bakat digital asing boleh berniaga dan menyumbang dari jauh tanpa perlu menetap di Malaysia.','Foreign digital talent can do business and contribute remotely without living in Malaysia.'],
+   s:['Kerajaan; UM sebagai rakan kerjasama.','Government; UM as a partner.'],
+   h:['Libatkan pakar jarak jauh dalam projek penyelidikan atau kursus dalam talian UM.','Involve remote experts in UM research projects or online courses.']},
+  {t:['Khidmat pengurusan pakar AI','A concierge for AI experts'],p:59,
+   w:['Satu pihak yang membantu pakar AI dengan visa, perpindahan, sekolah anak dan tempat tinggal.','One team that helps AI experts with visas, relocation, children\'s schooling and housing.'],
+   s:['Imigresen, KPT dan rakan swasta.','Immigration, MOHE and private partners.'],
+   h:['Pejabat antarabangsa UM berhubung dengan khidmat ini supaya pakar yang diambil dapat mula bekerja lebih cepat.','UM\'s international office links with this service so new experts can start work sooner.']}]},
+ {t:['Bina bakat sendiri','Grow our own talent'],g:['Bakat tempatan bertaraf dunia yang kembali menyumbang.','World-class local talent who come back and contribute.'],a:[
+  {t:['Dana pelaburan bakat','A talent investment fund'],p:59,
+   w:['Dana bersama awam dan swasta untuk menarik pembina AI bertaraf dunia menubuhkan pasukan atau syarikat di Malaysia.','A public-private fund to attract world-class AI builders to set up teams or companies in Malaysia.'],
+   s:['Pelabur kerajaan dan syarikat berkaitan kerajaan.','Government investors and government-linked companies.'],
+   h:['Syarikat terbitan UM boleh menjadi sasaran pelaburan dan tempat pasukan baharu bertapak.','UM spin-offs can be investment targets and a base for new teams.']},
+  {t:['Fellowship AI untuk rakyat Malaysia','AI fellowships for Malaysians'],p:59,
+   w:['Rakyat Malaysia dibiayai untuk penyelidikan AI lanjutan atau pengalaman industri di luar negara, dengan harapan mereka menyumbang semula.','Malaysians are funded for advanced AI research or industry experience abroad, with the expectation that they give back.'],
+   s:['Pelajar pascasiswazah, penyelidik dan staf muda UM.','UM postgraduates, researchers and young staff.'],
+   h:['Sediakan pelan impak yang jelas, contohnya latihan, paten atau syarikat terbitan, dan laporkan kemajuan secara berkala.','Prepare a clear impact plan, such as training, patents or a spin-off, and report progress regularly.']}]}]},
+
+{id:'e2',code:'E2',src:['E2 Saluran Bakat Berskala Besar','E2 Talent Pipeline @ Scale'],name:['Kemahiran semula untuk semua','Reskilling for everyone'],p:60,
+ lead:['Kementerian Sumber Manusia (KESUMA) dan TalentCorp','Ministry of Human Resources and TalentCorp'],
+ goal:['Rakyat dalam pekerjaan yang terancam oleh automasi dapat berpindah ke pekerjaan bernilai tinggi yang menggunakan AI.','People in jobs threatened by automation can move into higher-value jobs that use AI.'],
+ what:['Jadikan latihan semula dan peningkatan kemahiran AI sebahagian teras sistem latihan negara: lebih mudah dicapai, lebih berkualiti dan lebih rapat dengan industri.','Make AI reskilling and upskilling a core part of the national training system: easier to reach, higher in quality and closer to industry.'],
+ who:['KESUMA dan TalentCorp menerajui bersama MQA, MDEC, HRD Corp, PERKESO dan KWSP. Di UM: unit pembelajaran sepanjang hayat, Pusat Kerjaya, fakulti dan alumni.','The Ministry of Human Resources and TalentCorp lead with MQA, MDEC, HRD Corp, SOCSO and EPF. At UM: the lifelong learning unit, the Career Centre, faculties and alumni.'],
+ how:['UM menawarkan kursus pendek AI yang bertauliah dan boleh dikumpul kreditnya, menerima kredit kemahiran, dan bekerjasama dengan majikan untuk projek dan penempatan.','UM offers accredited short AI courses whose credits add up, accepts skilling credits, and works with employers on projects and placements.'],
+ th:[{t:['Luaskan akses','Widen access'],g:['Setiap orang tahu kemahiran apa yang perlu dan di mana belajarnya.','Everyone knows which skills they need and where to learn them.'],a:[
+  {t:['Alat semak kesediaan individu','A personal readiness check'],p:61,
+   w:['Alat yang menilai risiko pekerjaan seseorang, kemahiran yang boleh dibawa ke kerja lain, dan laluan belajar yang sesuai.','A tool that gauges a person\'s job risk, the skills they can carry into other work, and suitable learning routes.'],
+   s:['Agensi nasional; pelajar, alumni dan staf UM sebagai pengguna.','National agencies; UM students, alumni and staff as users.'],
+   h:['Pusat Kerjaya UM boleh menggunakannya dalam sesi kaunseling kerjaya dan program alumni.','UM\'s Career Centre can use it in career counselling and alumni programmes.']},
+  {t:['Peta kerjaya dan kemahiran nasional','A national career and skills map'],p:61,
+   w:['Senarai dinamik peranan AI dan peranan berkaitan AI merentas sektor utama.','A living list of AI and AI-related roles across key sectors.'],
+   s:['TalentCorp, MQA, MDEC dan HRD Corp.','TalentCorp, MQA, MDEC and HRD Corp.'],
+   h:['Fakulti UM boleh memadankan hasil pembelajaran program dengan peta ini supaya pelajar nampak laluan kerjaya mereka.','UM faculties can match programme outcomes to this map so students see their career routes.']}]},
+ {t:['Dana dan akses','Funding and access'],g:['Kos tidak menjadi penghalang untuk belajar AI.','Cost is not a barrier to learning AI.'],a:[
+  {t:['Kredit latihan AI individu','Personal AI training credits'],p:61,
+   w:['Kredit peribadi untuk mengikuti latihan AI melalui platform yang diluluskan, termasuk bagi pekerja gig, pekerja PKS dan penganggur jangka panjang.','Personal credits to take AI training on approved platforms, including for gig workers, SME staff and the long-term unemployed.'],
+   s:['Kerajaan bersama PERKESO, KWSP dan HRD Corp; UM sebagai penyedia latihan.','Government with SOCSO, EPF and HRD Corp; UM as a training provider.'],
+   h:['Daftarkan kursus pendek UM sebagai program yang layak menerima kredit ini.','Register UM short courses as programmes eligible for these credits.']}]},
+ {t:['Kurikulum dan penyampaian','Curriculum and delivery'],g:['Latihan yang praktikal dan mudah dicari.','Training that is hands-on and easy to find.'],a:[
+  {t:['Satu platform latihan kebangsaan','One national training platform'],p:61,
+   w:['Satu platform yang menghimpunkan program AI dan digital daripada penyedia awam dan swasta, dari carian hingga penempatan.','One platform that gathers AI and digital programmes from public and private providers, from search to placement.'],
+   s:['Agensi nasional; UM sebagai penyedia.','National agencies; UM as a provider.'],
+   h:['Senaraikan program UM dengan maklumat yang lengkap supaya mudah dicari dan disemak kelayakan dananya.','List UM programmes with complete details so they are easy to find and check for funding.']},
+  {t:['Program panjang berasaskan projek','Longer project-based programmes'],p:61,
+   w:['Program latihan semula yang lebih panjang, praktikal dan disahkan oleh majikan.','Longer, hands-on reskilling programmes validated by employers.'],
+   s:['Penyedia latihan seperti UM bersama majikan.','Training providers such as UM with employers.'],
+   h:['Reka program berasaskan projek sebenar, bukan sekadar kuliah lama yang dibungkus semula.','Build programmes around real projects, not old lectures in new packaging.']}]},
+ {t:['Libatkan industri','Bring industry in'],g:['Majikan membuka lebih banyak peluang latihan dan kerja.','Employers open more training and job opportunities.'],a:[
+  {t:['Ikrar latihan AI oleh majikan','Employer AI training pledges'],p:61,
+   w:['Majikan berjanji menyediakan penempatan, perantisan, bootcamp dan peluang pekerjaan.','Employers commit to placements, apprenticeships, bootcamps and job openings.'],
+   s:['Majikan dan majlis industri.','Employers and industry councils.'],
+   h:['Pusat Kerjaya UM menjadi penghubung antara majikan yang berikrar dengan pelajar dan alumni.','UM\'s Career Centre links pledging employers with students and alumni.']}]},
+ {t:['Kelayakan yang boleh dikumpul','Credentials that add up'],g:['Kursus pendek membawa ke kelayakan formal.','Short courses lead to formal qualifications.'],a:[
+  {t:['Kursus bertauliah yang boleh dikumpul','Accredited courses that stack'],p:62,
+   w:['Kursus diiktiraf industri, sejajar dengan kerangka kelayakan negara, dan kreditnya boleh dibawa ke kelayakan formal.','Courses recognised by industry, aligned with the national qualifications framework, with credits that carry into formal qualifications.'],
+   s:['MQA dan penyedia seperti UM.','MQA and providers such as UM.'],
+   h:['Reka kursus mikro yang kreditnya boleh dikumpul ke arah sijil atau ijazah UM.','Design micro-courses whose credits build towards a UM certificate or degree.']}]}]},
+
+{id:'e7',code:'E7',src:['E7 Zon Pertumbuhan AI','E7 AI Growth Zones'],name:['Kampus dalam zon pertumbuhan','Campus in the growth zone'],p:70,
+ lead:['Kementerian Digital, MDEC dan pihak berkuasa negeri','Ministry of Digital, MDEC and state authorities'],
+ goal:['Lebih banyak pusat permintaan AI di seluruh negara, dengan universiti sebagai sumber bakat dan penyelidikan.','More AI demand centres across the country, with universities as a source of talent and research.'],
+ what:['Zon yang diterajui industri menggabungkan akses pengkomputeran, bakat teknikal dan insentif, mengikut kekuatan ekonomi setiap wilayah.','Industry-led zones combine computing access, technical talent and incentives, based on each region\'s economic strengths.'],
+ who:['Kementerian Digital, MDEC dan kerajaan negeri; universiti termasuk UM sebagai rakan penyelidikan dan bakat.','The Ministry of Digital, MDEC and state governments; universities including UM as research and talent partners.'],
+ how:['UM bekerjasama dengan syarikat dalam zon yang berdekatan, menghantar graduan terlatih, dan menjalankan penyelidikan dalam bidang fokus zon.','UM works with companies in nearby zones, sends trained graduates, and does research in the zone\'s focus areas.'],
+ th:[{t:['Bakat dan universiti','Talent and universities'],g:['Graduan dan penyelidik UM menyokong syarikat AI dalam zon.','UM graduates and researchers support AI companies in the zones.'],a:[
+  {t:['Bakat AI ditempatkan dalam syarikat','AI talent placed inside companies'],p:72,
+   w:['Bakat AI terlatih ditempatkan dalam syarikat, dengan pakar AI sebagai mentor kepada perantis sepanjang program.','Trained AI talent is placed inside companies, with AI experts mentoring apprentices throughout.'],
+   s:['Syarikat dalam zon, pakar AI, serta graduan atau perantis.','Companies in the zones, AI experts, and graduates or apprentices.'],
+   h:['Graduan UM menyertai sebagai perantis, manakala pensyarah dan penyelidik berpengalaman boleh menjadi mentor.','UM graduates join as apprentices, while experienced lecturers and researchers can be mentors.']},
+  {t:['Kredit pengkomputeran untuk usaha baharu','Computing credits for new ventures'],p:72,
+   w:['Kredit pengkomputeran berperingkat dan bantuan permulaan untuk usaha AI baharu.','Tiered computing credits and onboarding help for new AI ventures.'],
+   s:['Syarikat permulaan, termasuk syarikat terbitan universiti.','Start-ups, including university spin-offs.'],
+   h:['Syarikat terbitan UM boleh memohon kredit untuk melatih model awal sebelum mendapat pelabur.','UM spin-offs can apply for credits to train early models before they find investors.']},
+  {t:['Kerjasama universiti dengan zon','University links with the zones'],p:73,
+   w:['Universiti bekerjasama dengan pemain zon dalam penyelidikan dan saluran bakat untuk bidang fokus.','Universities work with zone players on research and talent pipelines for focus areas.'],
+   s:['Universiti seperti UM dan syarikat dalam zon.','Universities such as UM and companies in the zones.'],
+   h:['Meterai kerjasama dengan zon yang berdekatan dan sesuaikan projek pelajar dengan bidang fokusnya.','Sign agreements with nearby zones and match student projects to their focus areas.']}]}]},
+
+{id:'e10',code:'E10',src:['E10 Pengkomputeran Berkuasa Tinggi yang Mudah Diakses','E10 Accessible High-Compute Capacity'],name:['Superkomputer untuk penyelidik','Supercomputing for researchers'],p:78,
+ lead:['Kementerian Komunikasi dan MCMC','Ministry of Communications and MCMC'],
+ goal:['Lebih banyak superkomputer Malaysia tersenarai antara yang terpantas di dunia, dan akademia mendapat akses kepadanya.','More Malaysian supercomputers listed among the world\'s fastest, with access for academia.'],
+ what:['Bina asas pengkomputeran yang kukuh, mampan dan berkuasa tinggi untuk ekosistem AI negara.','Build a strong, sustainable and powerful computing base for the national AI ecosystem.'],
+ who:['Kementerian Komunikasi dan MCMC menerajui; akademia termasuk UM sebagai pengguna utama.','The Ministry of Communications and MCMC lead; academia including UM as a key user.'],
+ how:['Gabungkan permintaan pengguna, wujudkan pusat superkomputer nasional, dan buka akses kepada penyelidik melalui makmal AI maya.','Pool user demand, set up a national supercomputing centre, and open access to researchers through the virtual AI lab.'],
+ th:[{t:['Pengkomputeran untuk akademia','Computing for academia'],g:['Penyelidik UM boleh melatih model besar di dalam negara.','UM researchers can train large models at home.'],a:[
+  {t:['Gabungkan permintaan pengkomputeran','Pool computing demand'],p:78,
+   w:['Permintaan pengkomputeran daripada agensi, institusi akademik dan PKS digabungkan dalam kontrak berbilang tahun.','Computing demand from agencies, academic institutions and SMEs is pooled into multi-year contracts.'],
+   s:['Kerajaan; universiti seperti UM menyatakan keperluan mereka.','Government; universities such as UM state their needs.'],
+   h:['UM menganggarkan keperluan GPU tahunan setiap fakulti dan menyertai kontrak gabungan.','UM estimates each faculty\'s yearly GPU needs and joins the pooled contracts.']},
+  {t:['Pusat superkomputer nasional','A national supercomputing centre'],p:79,
+   w:['Pusat superkomputer milik kerajaan yang melayani sektor awam, akademia dan PKS melalui makmal AI maya.','A government-owned supercomputing centre serving the public sector, academia and SMEs through the virtual AI lab.'],
+   s:['Kerajaan; penyelidik dan pelajar pascasiswazah UM sebagai pengguna.','Government; UM researchers and postgraduates as users.'],
+   h:['Rancang projek latihan model besar dengan mengambil kira akses kepada pusat ini.','Plan large model-training projects around access to this centre.']}]}]}
+];
+let total=0;A.forEach(a=>{let k=0;a.th.forEach(th=>th.a.forEach(x=>{x.no=++k;x.th=th;total++}))});
+
+
+/* ---------- Ilustrasi kampus ---------- */
+const SK=['#f1c9a5','#d9a47c','#b97c55','#8d5a3b','#f5d6bd'],HR=['#2b2522','#3d2c22','#1b1b1f','#5a4030'];
+function person(x,y,s,o={}){const sk=o.skin||SK[0],sh=o.shirt||'#9fd3f3',pn=o.pants||'#3a4a60',hr=o.hair||HR[0];let g=`<g transform="translate(${x},${y}) scale(${s})">`;
+ g+=`<ellipse cx="0" cy="0" rx="16" ry="4" fill="var(--shadow)"/>`;
+ if(o.sit){g+=`<rect x="-11" y="-30" width="22" height="30" rx="9" fill="${sh}"/>`}
+ else{const st=o.step?6:0;g+=`<rect x="${-8-st/2}" y="-34" width="7" height="34" rx="3" fill="${pn}"/><rect x="${1+st/2}" y="-34" width="7" height="34" rx="3" fill="${pn}"/>`;
+  if(o.skirt)g+=`<path d="M-12 -40 L12 -40 L15 -6 L-15 -6Z" fill="${o.skirt}"/>`;
+  g+=`<rect x="-12" y="-68" width="24" height="36" rx="10" fill="${sh}"/>`;
+  if(o.coat)g+=`<path d="M-12 -62 q0-6 6-6 h12 q6 0 6 6 v28 h-8 l-4-20 -4 20 h-8z" fill="${o.coat}"/>`;
+  if(o.bag)g+=`<rect x="-17" y="-64" width="9" height="22" rx="4" fill="${o.bag}"/>`;
+  g+=`<rect x="-17" y="-64" width="6" height="26" rx="3" fill="${sh}" opacity=".9"/><rect x="11" y="-64" width="6" height="26" rx="3" fill="${sh}" opacity=".9"/>`}
+ const hy=o.sit?-42:-80;
+ g+=`<circle cx="0" cy="${hy}" r="11" fill="${sk}"/>`;
+ if(o.hijab)g+=`<path d="M-13 ${hy+2} a13 13 0 0 1 26 0 v10 q-13 8 -26 0z" fill="${o.hijab}"/><circle cx="0" cy="${hy+1}" r="8" fill="${sk}"/>`;
+ else if(o.long)g+=`<path d="M-12 ${hy+8} q-2-20 12-21 q14 1 12 21 q-4-10-12-12 q-8 2-12 12z" fill="${hr}"/>`;
+ else g+=`<path d="M-11 ${hy-1} q0-12 11-12 q11 0 11 12 q-5-6-11-6 q-6 0-11 6z" fill="${hr}"/>`;
+ if(o.cap)g+=`<path d="M-16 ${hy-10} L0 ${hy-17} L16 ${hy-10} L0 ${hy-4}Z" fill="#1e2a3a"/><path d="M12 ${hy-11} v10" stroke="#9fd3f3" stroke-width="2"/>`;
+ if(o.glasses)g+=`<path d="M-7 ${hy} h5 M2 ${hy} h5" stroke="#1e2a3a" stroke-width="2"/>`;
+ if(o.laptop)g+=`<rect x="-14" y="${o.sit?-28:-56}" width="28" height="17" rx="2" fill="#2b3a4e"/><rect x="-12" y="${o.sit?-26:-54}" width="24" height="13" fill="#9fd3f3"/>`;
+ if(o.tablet)g+=`<rect x="8" y="-62" width="14" height="19" rx="2" fill="#2b3a4e"/><rect x="10" y="-60" width="10" height="14" fill="#bfe3f8"/>`;
+ if(o.book)g+=`<rect x="-20" y="-56" width="12" height="16" rx="1" fill="${o.book}"/>`;
+ if(o.suit)g+=`<rect x="14" y="-22" width="16" height="22" rx="3" fill="${o.suit}"/><rect x="19" y="-27" width="6" height="5" rx="2" fill="none" stroke="${o.suit}" stroke-width="2"/>`;
+ if(o.vr)g+=`<rect x="-10" y="${hy-4}" width="20" height="8" rx="3" fill="#2b3a4e"/>`;
+ return g+'</g>'}
+function tree(x,y,s){return `<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="40" ry="8" fill="var(--shadow)"/><rect x="-5" y="-60" width="10" height="60" rx="4" fill="#8a7462"/><circle cx="0" cy="-90" r="42" fill="var(--leaf2)"/><circle cx="-22" cy="-74" r="28" fill="var(--leaf)"/><circle cx="18" cy="-104" r="26" fill="var(--leaf)"/><circle cx="-10" cy="-110" r="16" fill="#ffffff" opacity=".18"/></g>`}
+function win(x,y,w,h,c,r,gap=10,cls='gl'){let s='';const cw=(w-gap*(c+1))/c,rh=(h-gap*(r+1))/r;for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<rect x="${(x+gap+j*(cw+gap)).toFixed(1)}" y="${(y+gap+i*(rh+gap)).toFixed(1)}" width="${cw.toFixed(1)}" height="${rh.toFixed(1)}" rx="3" fill="url(#${cls})"/>`;return s}
+function monitor(x,y,s=1,k=0){return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-22" y="-34" width="44" height="28" rx="3" fill="#2b3a4e"/><rect x="-19" y="-31" width="38" height="22" fill="url(#scr)"/><path d="M-15 -14 l8-6 6 4 8-9 8 5" stroke="#22679a" stroke-width="2" fill="none" opacity="${k?1:.7}"/><rect x="-3" y="-6" width="6" height="6" fill="#6f7c8d"/></g>`}
+function scene(){
+ let d=`<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+ <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--glas1)"/><stop offset="1" style="stop-color:var(--glas2)"/></linearGradient>
+ <linearGradient id="gl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--glas1)" stop-opacity=".95"/><stop offset="1" style="stop-color:var(--glas2)" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f6fe"/><stop offset="1" stop-color="#9fd3f3"/></linearGradient>
+ <linearGradient id="holo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f3" stop-opacity=".75"/><stop offset="1" stop-color="#9fd3f3" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--wall)"/><stop offset="1" style="stop-color:var(--wall2)"/></linearGradient>
+ <radialGradient id="sunG"><stop offset="0" style="stop-color:var(--sun)"/><stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--plaza2)"/><stop offset="1" style="stop-color:var(--plaza)"/></linearGradient></defs>`;
+ d+=`<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1280" cy="130" r="170" fill="url(#sunG)"/><circle cx="1280" cy="130" r="46" style="fill:var(--sun)"/>`;
+ d+=`<g fill="#ffffff" opacity=".7"><ellipse cx="260" cy="120" rx="90" ry="22"/><ellipse cx="310" cy="104" rx="50" ry="22"/><ellipse cx="880" cy="90" rx="110" ry="20"/><ellipse cx="930" cy="76" rx="55" ry="20"/></g>`;
+ // bukit jauh dan bandar
+ d+=`<path d="M0 470 Q200 400 420 450 T860 430 T1260 440 T1600 420 V560 H0Z" style="fill:var(--grass2)" opacity=".6"/>`;
+ for(let i=0;i<14;i++){const x=40+i*115,h=40+((i*37)%70);d+=`<rect x="${x}" y="${470-h}" width="44" height="${h+40}" rx="4" style="fill:var(--wall3)" opacity=".45"/>`}
+ // menara penyelidikan (7)
+ d+=`<g><rect x="70" y="190" width="170" height="340" rx="10" fill="url(#wl)"/><rect x="90" y="210" width="130" height="300" rx="6" fill="url(#gl)" opacity=".9"/>${win(90,210,130,300,4,9,7,'gl2')}<rect x="150" y="130" width="10" height="60" style="fill:var(--roof)"/><circle cx="155" cy="128" r="10" fill="#9fd3f3" class="blink"/><path d="M110 190 h90 l-10 -24 h-70z" style="fill:var(--roof)"/><rect x="70" y="520" width="170" height="14" style="fill:var(--wall3)"/></g>`;
+ // perpustakaan kaca (6)
+ d+=`<g><path d="M270 540 V360 Q390 300 510 360 V540Z" fill="url(#wl)"/><path d="M290 540 V372 Q390 322 490 372 V540Z" fill="url(#gl)" opacity=".95"/>`;
+ for(let r=0;r<4;r++)d+=`<rect x="300" y="${398+r*36}" width="180" height="6" style="fill:var(--wall3)"/>`+Array.from({length:14},(_,j)=>`<rect x="${304+j*12.5}" y="${380+r*36}" width="8" height="18" fill="${['#9fd3f3','#6f7c8d','#cdd3da','#22679a'][(j+r)%4]}"/>`).join('');
+ d+=`<rect x="440" y="470" width="34" height="58" rx="4" fill="#2b3a4e"/><rect x="444" y="474" width="26" height="34" fill="url(#scr)"/></g>`;
+ // dewan canselori (1,2)
+ d+=`<g><rect x="560" y="330" width="480" height="210" fill="url(#wl)"/><rect x="560" y="320" width="480" height="18" style="fill:var(--wall2)"/><path d="M700 320 Q800 190 900 320Z" style="fill:var(--wall)"/><path d="M730 320 Q800 220 870 320Z" fill="url(#gl)" opacity=".5"/><rect x="792" y="160" width="16" height="70" style="fill:var(--wall2)"/><circle cx="800" cy="152" r="14" style="fill:var(--wall)" stroke="#9fd3f3" stroke-width="3"/>`;
+ for(let i=0;i<8;i++)d+=`<rect x="${600+i*52}" y="350" width="16" height="170" rx="4" style="fill:var(--wall)"/><rect x="${596+i*52}" y="345" width="24" height="8" style="fill:var(--wall2)"/>`;
+ d+=`<rect x="560" y="520" width="480" height="20" style="fill:var(--wall3)"/><path d="M740 540 h120 l20 20 h-160z" style="fill:var(--wall2)"/>${win(1000,350,36,150,1,4,6)}${win(566,350,30,150,1,4,6)}
+ <rect x="760" y="420" width="80" height="100" rx="40" fill="url(#gl)"/></g>`;
+ // pusat data (12)
+ d+=`<g><rect x="1070" y="390" width="200" height="150" rx="8" fill="url(#wl)"/><rect x="1086" y="410" width="168" height="100" rx="6" fill="#2b3a4e"/>`;
+ for(let i=0;i<6;i++){d+=`<rect x="${1094+i*27}" y="418" width="20" height="84" rx="2" fill="#3d4f66"/>`;for(let j=0;j<6;j++)d+=`<rect x="${1098+i*27}" y="${424+j*13}" width="12" height="3" fill="#9fd3f3" class="${(i+j)%3?'':'blink'}"/>`}
+ d+=`<circle cx="1110" cy="378" r="14" style="fill:var(--wall2)"/><circle cx="1150" cy="378" r="14" style="fill:var(--wall2)"/><rect x="1070" y="530" width="200" height="12" style="fill:var(--wall3)"/></g>`;
+ // hab industri (9)
+ d+=`<g><rect x="1300" y="240" width="130" height="300" rx="8" fill="url(#gl)"/>${win(1300,240,130,300,3,10,6,'gl2')}<rect x="1440" y="300" width="130" height="240" rx="8" fill="url(#wl)"/>${win(1446,306,118,200,3,6,8)}<rect x="1425" y="380" width="22" height="14" style="fill:var(--wall2)"/><rect x="1300" y="528" width="270" height="14" style="fill:var(--wall3)"/></g>`;
+ // tanah dan plaza
+ d+=`<path d="M0 540 H1600 V900 H0Z" style="fill:var(--grass)"/><path d="M0 600 Q800 560 1600 600 V900 H0Z" fill="url(#pl)"/>`;
+ for(let i=0;i<20;i++)d+=`<path d="M${i*90-40} 900 L${i*80+20} 600" style="stroke:var(--plaza2)" stroke-width="2" opacity=".6"/>`;
+ // dewan kuliah potongan (3)
+ d+=`<g><rect x="110" y="560" width="430" height="200" rx="14" fill="url(#wl)"/><rect x="124" y="574" width="402" height="172" rx="10" style="fill:var(--int)"/>
+ <rect x="140" y="586" width="150" height="88" rx="6" fill="#2b3a4e"/><rect x="146" y="592" width="138" height="76" fill="url(#scr)"/><path d="M156 656 l22-18 18 10 24-26 22 12 30-20" stroke="#22679a" stroke-width="3" fill="none"/><circle cx="260" cy="606" r="9" fill="#22679a" opacity=".6"/>
+ <path d="M300 600 l40 -20 v60 l-40 20z" fill="url(#holo)" class="float"/>`;
+ for(let r=0;r<2;r++)d+=`<rect x="${300+r*10}" y="${690+r*30}" width="${210-r*10}" height="10" rx="3" style="fill:var(--wall3)"/>`;
+ [[330,690,SK[1],'#9fd3f3',{hijab:'#cfe6f6'}],[380,690,SK[2],'#e6e8ec',{}],[430,690,SK[0],'#22679a',{long:1}],[480,690,SK[3],'#cdd3da',{hijab:'#2b3a4e'}],[345,720,SK[4],'#6fb6e6',{}],[400,720,SK[1],'#f4f3ef',{hijab:'#9fd3f3'}],[455,720,SK[2],'#3a4a60',{glasses:1}]].forEach(([x,y,sk,sh,o])=>d+=person(x,y,.62,Object.assign({sit:1,skin:sk,shirt:sh,laptop:1},o)));
+ d+=person(232,742,.82,{skin:SK[2],shirt:'#ffffff',coat:'#3a4a60',pants:'#2b3a4e',glasses:1,tablet:1})+`</g>`;
+ // makmal komputer (4)
+ d+=`<g><rect x="570" y="590" width="340" height="170" rx="14" fill="url(#wl)"/><rect x="584" y="604" width="312" height="142" rx="10" style="fill:var(--int)"/><rect x="600" y="612" width="280" height="22" rx="6" fill="#2b3a4e"/><text x="740" y="628" text-anchor="middle" font="700 12px Manrope" fill="#9fd3f3" style="font:700 12px Manrope">MAKMAL AI MAYA</text>`;
+ for(let r=0;r<2;r++){d+=`<rect x="596" y="${680+r*44}" width="288" height="8" rx="3" style="fill:var(--wall3)"/>`;for(let i=0;i<5;i++){d+=monitor(626+i*58,680+r*44,.8,i%2);}}
+ [[626,700,SK[0],'#9fd3f3',{hijab:'#e6e8ec'}],[742,700,SK[3],'#22679a',{}],[800,700,SK[1],'#cdd3da',{long:1}],[684,744,SK[2],'#f4f3ef',{glasses:1}],[858,744,SK[4],'#6fb6e6',{hijab:'#22679a'}]].forEach(([x,y,sk,sh,o])=>d+=person(x,y,.55,Object.assign({sit:1,skin:sk,shirt:sh},o)));
+ d+=`</g>`;
+ // bilik latihan pensyarah (5)
+ d+=`<g><rect x="950" y="600" width="260" height="160" rx="14" fill="url(#wl)"/><rect x="964" y="614" width="232" height="132" rx="10" style="fill:var(--int)"/><rect x="980" y="626" width="110" height="60" rx="6" fill="#2b3a4e"/><rect x="985" y="631" width="100" height="50" fill="url(#scr)"/><text x="1035" y="661" text-anchor="middle" style="font:700 11px Manrope" fill="#22679a">BOOTCAMP AI</text>`;
+ d+=person(1000,744,.66,{skin:SK[1],shirt:'#cdd3da',coat:'#6f7c8d',hijab:'#9fd3f3',skirt:'#3a4a60'})+person(1060,744,.66,{skin:SK[0],shirt:'#ffffff',coat:'#2b3a4e',glasses:1,vr:1})+person(1120,744,.66,{skin:SK[3],shirt:'#9fd3f3',coat:'#3a4a60',tablet:1})+person(1170,744,.66,{skin:SK[2],shirt:'#e6e8ec',long:1,book:'#22679a'})+`</g>`;
+ // pusat kerjaya (10)
+ d+=`<g><path d="M1240 760 V640 Q1320 600 1400 640 V760Z" fill="url(#wl)"/><path d="M1256 760 V650 Q1320 618 1384 650 V760Z" fill="url(#gl)" opacity=".9"/><rect x="1290" y="676" width="60" height="44" rx="4" fill="#2b3a4e"/><rect x="1294" y="680" width="52" height="36" fill="url(#scr)"/><path d="M1300 708 h10 v-8 h10 v-8 h10 v-6 h10" stroke="#22679a" stroke-width="2" fill="none"/>${person(1272,760,.62,{skin:SK[4],shirt:'#22679a',bag:'#cdd3da'})}${person(1368,760,.62,{skin:SK[1],shirt:'#f4f3ef',hijab:'#6fb6e6',skirt:'#9fd3f3',tablet:1})}</g>`;
+ // inkubator TTO (8)
+ d+=`<g><rect x="1430" y="630" width="160" height="130" rx="16" fill="url(#wl)"/><rect x="1444" y="644" width="132" height="70" rx="8" fill="url(#gl)"/><path d="M1488 676 l12-22 12 22z" fill="#22679a"/><rect x="1494" y="676" width="12" height="16" fill="#22679a"/><path d="M1486 700 q14 10 28 0" stroke="#9fd3f3" stroke-width="4" fill="none"/>${person(1470,760,.6,{skin:SK[2],shirt:'#cdd3da',coat:'#3a4a60'})}${person(1550,760,.6,{skin:SK[0],shirt:'#9fd3f3',laptop:1})}</g>`;
+ // pintu antarabangsa (11)
+ d+=`<g><rect x="18" y="600" width="14" height="190" style="fill:var(--wall2)"/><rect x="84" y="600" width="14" height="190" style="fill:var(--wall2)"/><path d="M18 600 Q58 560 98 600" stroke="#cdd3da" stroke-width="10" fill="none"/><circle cx="58" cy="640" r="22" fill="url(#gl)" stroke="#9fd3f3" stroke-width="3"/><path d="M36 640 h44 M58 618 v44 M42 628 q16 12 32 0 M42 652 q16-12 32 0" stroke="#22679a" stroke-width="1.5" fill="none"/>${person(58,820,.9,{skin:SK[1],shirt:'#3a4a60',coat:'#6f7c8d',suit:'#9fd3f3',glasses:1})}</g>`;
+ // pokok
+ d+=[[60,560,.7],[548,600,.7],[930,600,.6],[1230,610,.55],[1600,560,.7]].map(a=>tree(...a)).join('');
+ // pentadbir di tangga canselori
+ d+=person(780,560,.7,{skin:SK[0],shirt:'#ffffff',coat:'#22679a',hijab:'#cdd3da',skirt:'#3a4a60',tablet:1})+person(830,560,.7,{skin:SK[3],shirt:'#e6e8ec',coat:'#2b3a4e',glasses:1});
+ // plaza: orang ramai
+ d+=person(360,860,1.05,{skin:SK[0],shirt:'#1e2a3a',cap:1,hijab:'#9fd3f3',skirt:'#1e2a3a'})+person(420,860,1.05,{skin:SK[2],shirt:'#1e2a3a',cap:1})+person(640,850,1,{skin:SK[1],shirt:'#9fd3f3',bag:'#6f7c8d',laptop:1,step:1})+person(700,856,1,{skin:SK[3],shirt:'#f4f3ef',long:1,book:'#22679a'})+person(1120,846,1,{skin:SK[4],shirt:'#cdd3da',bag:'#22679a',step:1});
+ d+=`<g><rect x="860" y="800" width="160" height="10" rx="4" style="fill:var(--wall3)"/><rect x="870" y="810" width="8" height="40" style="fill:var(--wall3)"/><rect x="1002" y="810" width="8" height="40" style="fill:var(--wall3)"/>${person(900,852,.9,{sit:1,skin:SK[1],shirt:'#22679a',laptop:1,hijab:'#f4f3ef'})}${person(980,852,.9,{sit:1,skin:SK[2],shirt:'#e6e8ec',laptop:1,glasses:1})}<path d="M920 770 l50 -20 v40 l-50 20z" fill="url(#holo)" class="float"/></g>`;
+ // robot penghantar
+ d+=`<g transform="translate(1300,850)"><ellipse cx="0" cy="0" rx="26" ry="5" fill="var(--shadow)"/><rect x="-24" y="-40" width="48" height="34" rx="12" style="fill:var(--wall)" stroke="#cdd3da" stroke-width="2"/><rect x="-14" y="-32" width="28" height="10" rx="5" fill="#2b3a4e"/><circle cx="-6" cy="-27" r="2.5" fill="#9fd3f3"/><circle cx="6" cy="-27" r="2.5" fill="#9fd3f3"/><circle cx="-14" cy="-4" r="6" fill="#2b3a4e"/><circle cx="14" cy="-4" r="6" fill="#2b3a4e"/><rect x="-1" y="-52" width="2" height="12" fill="#6f7c8d"/><circle cx="0" cy="-54" r="3" fill="#9fd3f3" class="blink"/></g>`;
+ // pejalan kaki bergerak
+ d+=`<g transform="translate(0,800)"><g class="walk">${person(0,0,.8,{skin:SK[0],shirt:'#9fd3f3',bag:'#3a4a60',step:1})}</g></g><g transform="translate(0,790)"><g class="walk b">${person(0,0,.75,{skin:SK[2],shirt:'#cdd3da',hijab:'#22679a',skirt:'#6f7c8d',step:1,book:'#9fd3f3'})}</g></g>`;
+ // dron
+ d+=`<g class="float" transform="translate(560,230)"><rect x="-18" y="-4" width="36" height="8" rx="4" fill="#2b3a4e"/><path d="M-30 -8 h20 M10 -8 h20" stroke="#6f7c8d" stroke-width="3"/><circle cx="0" cy="6" r="4" fill="#9fd3f3"/></g>`;
+ $('#world').innerHTML=d;}
+
+/* ---------- Tempat (titik panas) ---------- */
+const P=[
+{id:'canselori',x:800,y:250,name:['Dewan Canselori','Chancellery'],acts:['e3-1','e3-4'],lead:'e3',zoom:[540,140,520,430],
+ vis:['Pengurusan UM menjadikan AI sebahagian strategi universiti. Satu dasar AI universiti mengikat pengajaran, penilaian, pentadbiran dan etika, dan beberapa fakulti menjadi perintis yang berkongsi pengalaman dengan kampus lain.','UM management makes AI part of university strategy. One university AI policy ties together teaching, assessment, administration and ethics, and several faculties act as pioneers that share their experience with other campuses.']},
+{id:'akred',x:600,y:430,name:['Pejabat Kurikulum','Curriculum Office'],acts:['e3-2','e2-7'],lead:'e3',zoom:[540,320,320,240],
+ vis:['Cadangan kursus AI baharu disediakan mengikut standard AI MQA sejak hari pertama, jadi ia boleh ditawarkan lebih cepat. Kursus mikro direka supaya kreditnya boleh dikumpul ke arah sijil atau ijazah.','New AI course proposals follow MQA\'s AI standards from day one, so they can be offered sooner. Micro-courses are designed so their credits can add up to a certificate or degree.']},
+{id:'kuliah',x:330,y:575,name:['Dewan Kuliah','Lecture Hall'],acts:['e3-3','i5-1','i5-2'],lead:'i5',zoom:[100,550,460,230],
+ vis:['Dalam kuliah, AI menjadi alat biasa di semua bidang, dari perubatan hingga undang-undang. Bahan kursus STEM menyesuaikan diri dengan kemajuan setiap pelajar, dan pensyarah melihat siapa yang perlukan bantuan lebih awal.','In lectures AI is an ordinary tool in every field, from medicine to law. STEM course material adapts to each student\'s progress, and lecturers can see early who needs more help.']},
+{id:'makmal',x:740,y:600,name:['Makmal AI Maya','Virtual AI Lab'],acts:['e3-7','e6-8','e6-7'],lead:'e3',zoom:[560,580,360,190],
+ vis:['Pelajar tidak lagi bergantung pada komputer riba sendiri. Mereka log masuk ke makmal maya untuk kuasa pengkomputeran, set data dan ruang ujian, dan berkongsi kod dalam repositori terbuka.','Students no longer depend on their own laptops. They log in to the virtual lab for computing power, datasets and test spaces, and share code in open repositories.']},
+{id:'pensyarah',x:1080,y:612,name:['Bilik Latihan Pensyarah','Lecturer Training Room'],acts:['e3-5','e3-6'],lead:'e3',zoom:[940,590,280,180],
+ vis:['Pensyarah mengikuti bengkel AI berperingkat dan berkongsi amalan dalam komuniti amalan. Ada yang baru pulang dari penempatan di makmal AI luar negara dan membawa contoh baharu untuk kelas.','Lecturers attend tiered AI workshops and share practice in a community of practice. Some are just back from attachments at overseas AI labs with fresh examples for class.']},
+{id:'perpus',x:390,y:330,name:['Perpustakaan Pintar','Smart Library'],acts:['i5-3','e2-1','e2-2'],lead:'i5',zoom:[260,290,270,260],
+ vis:['Di perpustakaan, pelajar duduk bersama penasihat dan melihat satu paparan yang menghimpunkan prestasi akademik, minat dan pilihan kerjaya, serta kemahiran yang masih perlu diasah.','In the library students sit with an adviser and look at one view that brings together academic results, interests and career options, plus the skills still to build.']},
+{id:'riset',x:155,y:330,name:['Menara Penyelidikan','Research Tower'],acts:['e6-1','e6-2','e6-3','e6-4','e6-5','e6-6','e6-9','e6-10'],lead:'e6',zoom:[40,110,260,440],
+ vis:['Kumpulan penyelidikan AI UM berada di bawah satu hab. Pasukan rentas fakulti menangani isu kesihatan, bandar dan pengangkutan bersama syarikat, dan penyelidik dari negara jiran datang bekerja di sini.','UM\'s AI research groups sit under one hub. Cross-faculty teams tackle health, city and transport issues with companies, and researchers from neighbouring countries come to work here.']},
+{id:'tto',x:1510,y:712,name:['Inkubator & Pemindahan Teknologi','Incubator & Tech Transfer'],acts:['e6-11','e6-12','e7-2'],lead:'e6',zoom:[1400,600,200,180],
+ vis:['Penemuan makmal dilindungi lebih awal dan dilesenkan melalui khidmat sehenti. Syarikat terbitan UM mendapat kredit pengkomputeran untuk membina produk pertama mereka.','Lab discoveries are protected early and licensed through a one-stop service. UM spin-offs get computing credits to build their first products.']},
+{id:'industri',x:1430,y:230,name:['Hab Industri','Industry Hub'],acts:['e3-8','e3-9','e7-1','e7-3','e2-6'],lead:'e3',zoom:[1280,210,310,350],
+ vis:['Syarikat yang bergantung pada AI berada dekat dengan kampus. Pelajar tahun akhir menyelesaikan masalah sebenar syarikat, menjalani perantisan, dan dibimbing pakar AI yang ditempatkan di syarikat itu.','Companies that rely on AI sit close to campus. Final-year students solve the companies\' real problems, do apprenticeships, and are mentored by AI experts placed there.']},
+{id:'kerjaya',x:1320,y:572,name:['Pusat Kerjaya','Career Centre'],acts:['e2-3','e2-4','e2-5','e2-7'],lead:'e2',zoom:[1220,580,200,190],
+ vis:['Alumni yang mahu bertukar kerjaya datang semula ke UM. Mereka menggunakan kredit latihan untuk kursus pendek berasaskan projek, dan kredit itu dikira ke arah kelayakan formal.','Alumni who want to change careers come back to UM. They use training credits for short project-based courses, and those credits count towards formal qualifications.']},
+{id:'global',x:58,y:575,name:['Pintu Antarabangsa','International Gate'],acts:['e1-1','e1-2','e1-3','e1-4','e1-5','e1-6'],lead:'e1',zoom:[0,540,220,300],
+ vis:['Alumni UM yang menjadi pakar AI di luar negara kembali sebagai profesor pelawat. Pakar antarabangsa yang baru tiba dibantu urusan visa, rumah dan sekolah anak, dan penerima fellowship pulang dengan pelan impak.','UM alumni who became AI experts abroad return as visiting professors. Newly arrived international experts get help with visas, housing and schools, and fellowship holders come home with impact plans.']},
+{id:'data',x:1170,y:350,name:['Pusat Data & Superkomputer','Data Centre & Supercomputing'],acts:['e10-1','e10-2','e6-8'],lead:'e10',zoom:[1050,330,240,230],
+ vis:['Penyelidik dan pelajar pascasiswazah melatih model besar di superkomputer nasional. Keperluan GPU setiap fakulti dianggar setahun lebih awal dan disalurkan melalui kontrak gabungan.','Researchers and postgraduates train large models on the national supercomputer. Each faculty\'s GPU needs are estimated a year ahead and met through pooled contracts.']}];
+const byId=id=>{const [a,n]=id.split('-'),ar=A.find(x=>x.id===a);let f=null;ar.th.forEach(th=>th.a.forEach(x=>{if(x.no===+n)f=x}));return [ar,f]};
+function pins(){$('#pins').innerHTML=P.map((p,i)=>{const lw=t(p.name).length*7.6+24,left=p.x+lw+40>1600;return `<g class="pin" tabindex="0" role="button" data-p="${i}" aria-label="${i+1}. ${esc(t(p.name))}" transform="translate(${p.x},${p.y})">
+ <circle class="pulse" r="22"/><rect class="tag" x="${left?-lw-26:20}" y="-15" width="${lw}" height="30" rx="15"/><text class="tl" x="${left?-lw-14:32}" y="5">${esc(t(p.name))}</text><circle class="dot" r="17"/><text y="5">${i+1}</text></g>`}).join('')}
+function thumb(z,cls=''){return `<svg class="${cls}" viewBox="${z.join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#world"/></svg>`}
+
+/* ---------- Pautan sumber ---------- */
+const src=(a,p,short)=>`<a class="src" href="${pg(p)}" target="_blank" rel="noopener">${short?'':(L==='ms'?'Sumber asal: ':'Original source: ')}${esc(a.code)}, ${L==='ms'?'hlm.':'p.'} ${p} ↗</a>`;
+
+/* ---------- Pop up ---------- */
+let lastFocus=null,curP=0;
+function openM(title,html){lastFocus=document.activeElement;$('#mT').textContent=title;$('#mB').innerHTML=html;$('#modal').classList.add('open');$('#mB').scrollTop=0;$('.sheet').scrollTop=0;$('#close').focus();S.open()}
+function swapM(title,html){$('#mT').textContent=title;$('#mB').innerHTML=html;$('.sheet').scrollTop=0;$('#mB').scrollTop=0;S.tap()}
+function closeM(){if(!$('#modal').classList.contains('open'))return;$('#modal').classList.remove('open');S.close();if(lastFocus)lastFocus.focus()}
+$('#close').onclick=closeM;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const LB={g:['Sasaran','Target'],w:['Apa perlu dibuat','What to do'],s:['Siapa','Who'],h:['Bagaimana','How']};
+const IC={g:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',w:'<path d="M14 7l3 3M4 20l1-4L16 5l3 3L8 19z"/>',s:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.6 0 4.4 1.4 5 4"/>',h:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const hl=(s,q)=>{const e=esc(s);if(!q)return e;const r=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(r,'gi'),m=>`<mark>${m}</mark>`)};
+/* Empat soalan untuk satu bahagian pelan */
+const four=a=>`<div class="q4">${[['g',a.goal],['w',a.what],['s',a.who],['h',a.how]].map(([k,v])=>`<div class="q q-${k}">${ic(k)}<span class="k">${t(LB[k])}</span><p>${esc(t(v))}</p></div>`).join('')}</div>`;
+/* Satu tindakan: sasaran, apa, siapa, bagaimana, sumber */
+const actRow=(a,x,q)=>`<details class="act"${q?' open':''}><summary><span class="n">${a.code}.${x.no}</span><span class="tt"><h4>${hl(t(x.t),q)}</h4><span class="hint">${esc(t(x.th.t))}</span></span></summary>
+ <dl><dt>${ic('g')}${t(LB.g)}</dt><dd>${hl(t(x.th.g),q)}</dd><dt>${ic('w')}${t(LB.w)}</dt><dd>${hl(t(x.w),q)}</dd><dt>${ic('s')}${t(LB.s)}</dt><dd>${hl(t(x.s),q)}</dd><dt>${ic('h')}${t(LB.h)}</dt><dd>${hl(t(x.h),q)}</dd></dl>${src(a,x.p)}</details>`;
+function area(id){const a=A.find(x=>x.id===id);
+ const html=`<span class="k">${esc(t(a.src))}</span><h2>${esc(t(a.name))}</h2>
+ <p class="meta"><span>${L==='ms'?'Peneraju':'Key lead'}: <b>${esc(t(a.lead))}</b></span></p>${four(a)}
+ <p>${src(a,a.p)}</p>
+ <h3 style="margin:18px 0 4px">${L==='ms'?'Tindakan yang dicadangkan':'Proposed actions'} (${a.th.reduce((n,th)=>n+th.a.length,0)})</h3><p class="hint">${L==='ms'?'Ketik satu tindakan untuk melihat sasaran, apa, siapa dan bagaimana.':'Tap an action to see the target, what, who and how.'}</p>
+ ${a.th.map(th=>th.a.map(x=>actRow(a,x)).join('')).join('')}`;
+ if($('#modal').classList.contains('open'))swapM(L==='ms'?'Bahagian pelan':'Plan section',html);else openM(L==='ms'?'Bahagian pelan':'Plan section',html)}
+function place(i){curP=i;const p=P[i],a=A.find(x=>x.id===p.lead),other=[...new Set(p.acts.map(id=>id.split('-')[0]))].filter(x=>x!==a.id);
+ const html=`${thumb(p.zoom,'zoom')}<span class="k">${i+1} / ${P.length}</span><h2>${esc(t(p.name))}</h2>
+ <div class="vis"><span class="k">${L==='ms'?'Suasana di UM pada 2030 (gambaran)':'UM in 2030 (an imagined scene)'}</span><p>${esc(t(p.vis))}</p></div>
+ <span class="k">${esc(a.code)} · ${esc(t(a.name))}</span>${four(a)}<p>${src(a,a.p)} <button class="lnk" data-area="${a.id}">${L==='ms'?'Lihat bahagian penuh':'See the full section'} →</button></p>
+ <h3 style="margin:18px 0 4px">${L==='ms'?'Tindakan di sini':'Actions here'} (${p.acts.length})</h3>
+ ${p.acts.map(id=>{const [ar,x]=byId(id);return x?actRow(ar,x):''}).join('')}
+ ${other.length?`<p class="hint" style="margin-top:12px">${L==='ms'?'Juga berkaitan':'Also related'}: ${other.map(id=>{const o=A.find(x=>x.id===id);return `<button class="lnk" data-area="${id}">${esc(o.code)} ${esc(t(o.name))}</button>`}).join(' · ')}</p>`:''}
+ <div class="nav2"><button class="btn ghost" data-nav="-1">← ${L==='ms'?'Sebelum':'Previous'}</button><button class="btn" data-nav="1">${L==='ms'?'Tempat seterusnya':'Next place'} →</button></div>`;
+ if($('#modal').classList.contains('open'))swapM(L==='ms'?'Tempat di kampus':'Campus place',html);else openM(L==='ms'?'Tempat di kampus':'Campus place',html)}
+$('#mB').addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){place((curP+ +n.dataset.nav+P.length)%P.length);return}
+ const ar=e.target.closest('[data-area]');if(ar){area(ar.dataset.area);return}
+ const pl=e.target.closest('[data-p]');if(pl){place(+pl.dataset.p);return}
+ if(e.target.closest('.act summary'))S.tick()});
+$('#pins').addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)place(+g.dataset.p)});
+$('#pins').addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();place(+g.dataset.p)}});
+
+function places(){openM(L==='ms'?'Semua tempat':'All places',`<h2>${L==='ms'?'12 sudut kampus 2030':'12 corners of the 2030 campus'}</h2><p class="lede">${L==='ms'?'Setiap tempat menunjukkan tindakan pelan yang sudah berjalan di UM.':'Each place shows plan actions already running at UM.'}</p><div class="places">${P.map((p,i)=>`<button class="place" data-p="${i}">${thumb(p.zoom)}<span>${i+1}. ${esc(t(p.name))}</span></button>`).join('')}</div>
+ <h3 style="margin:22px 0 8px">${L==='ms'?'Atau buka mengikut bahagian pelan':'Or open by plan section'}</h3><div class="chips">${A.map(a=>`<button class="chip" data-area="${a.id}">${esc(a.code)} · ${esc(t(a.name))}</button>`).join('')}</div>`)}
+let query='';
+function search(){openM(L==='ms'?'Semua tindakan':'All actions',`<h2>${L==='ms'?`${total} tindakan yang dicadangkan`:`${total} proposed actions`}</h2><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" value="${esc(query)}" placeholder="${L==='ms'?'Cari, cth. perantisan, MQA, pensyarah':'Search, e.g. apprenticeship, MQA, lecturer'}"></label><div id="res"></div>`);
+ const run=()=>{const q=query.toLowerCase();let n=0;const out=A.map(a=>{const hits=[];a.th.forEach(th=>th.a.forEach(x=>{if(!q||[x.t,x.w,x.s,x.h,th.t,th.g].map(t).join(' ').toLowerCase().includes(q))hits.push(x)}));n+=hits.length;
+  return hits.length?`<h3 style="margin:20px 0 4px"><button class="lnk h" data-area="${a.id}">${esc(a.code)} · ${esc(t(a.name))}</button></h3><p class="hint">${esc(t(a.lead))} · ${src(a,a.p,1)}</p>${hits.map(x=>actRow(a,x,query)).join('')}`:''}).join('');
+  $('#res').innerHTML=n?out:`<p class="hint">${L==='ms'?'Tiada padanan. Cuba “kredit” atau “pensyarah”.':'No matches. Try “credit” or “lecturer”.'}</p>`};
+ run();let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{query=e.target.value.trim();run()},140)})}
+
+const RO=[
+{id:'pra',n:['Pelajar prasiswazah','Undergraduate'],b:['i5-2','e3-3','e3-8','e3-9','e3-2','e2-7'],
+ s:[['Ambil sekurang-kurangnya satu elektif AI di luar bidang anda','Pilih projek tahun akhir yang datang daripada masalah sebenar syarikat','Mohon latihan industri di syarikat yang bergantung pada AI','Fahami peraturan UM tentang penggunaan AI dalam tugasan','Bina portfolio: satu projek AI yang menyelesaikan masalah di kampus'],
+    ['Take at least one AI elective outside your field','Choose a final-year project that comes from a real company problem','Apply for an internship at a firm that relies on AI','Learn UM\'s rules on using AI in assignments','Build a portfolio: one AI project that solves a campus problem']]},
+{id:'pasca',n:['Pascasiswazah / penyelidik','Postgraduate / researcher'],b:['e6-5','e6-8','e6-7','e6-12','e1-6','e10-2'],
+ s:[['Kenal pasti kumpulan atau hab AI di UM yang sepadan dengan topik anda','Semak cara mendapat masa pengkomputeran untuk eksperimen anda','Sediakan pelan impak awal jika berminat dengan fellowship AI','Bincang dengan pejabat inovasi dan pengkomersialan tentang lesen atau syarikat terbitan','Kaitkan penyelidikan anda dengan satu masalah sebenar masyarakat'],
+    ['Find the AI group or hub at UM that matches your topic','Check how to get computing time for your experiments','Draft an impact plan early if you want an AI fellowship','Talk to the innovation and commercialisation office about licensing or a spin-off','Link your research to one real community problem']]},
+{id:'pens',n:['Pensyarah','Lecturer'],b:['e3-5','e3-6','e3-7','e3-3','e3-8','i5-1'],
+ s:[['Daftar bengkel atau pensijilan AI untuk pensyarah','Tambah satu tugasan yang menggunakan alat AI secara bertanggungjawab','Gunakan makmal maya untuk aktiviti makmal kelas','Rancang satu projek tahun akhir bersama rakan industri','Kongsi amalan yang berkesan dalam komuniti amalan'],
+    ['Sign up for an AI workshop or certification for lecturers','Add one assignment that uses AI tools responsibly','Use the virtual lab for class lab work','Plan one final-year project with an industry partner','Share what works in a community of practice']]},
+{id:'pent',n:['Pentadbir universiti','University leader'],b:['e3-1','e3-2','e3-4','i5-1','e6-12','e10-1'],
+ s:[['Bandingkan dasar AI UM dengan kerangka nasional: pengajaran, akreditasi, pentadbiran, etika','Senaraikan kursus AI yang sedia untuk laluan akreditasi pantas','Nilai kesediaan data pembelajaran untuk platform adaptif','Tentukan fakulti mana yang sesuai dicalonkan sebagai perintis','Anggarkan keperluan pengkomputeran tahunan setiap fakulti'],
+    ['Compare UM\'s AI policy with the national framework: teaching, accreditation, administration, ethics','List AI courses ready for the fast accreditation route','Assess learning-data readiness for adaptive platforms','Decide which faculties to put forward as pioneers','Estimate each faculty\'s yearly computing needs']]},
+{id:'ind',n:['Majikan / industri','Employer / industry'],b:['e3-8','e3-9','e2-6','e6-3','e7-1'],
+ s:[['Bawa satu masalah sebenar sebagai projek tahun akhir','Buka tempat perantisan berstruktur untuk pelajar','Pertimbangkan ikrar latihan AI majikan','Sertai konsortium AI bersama universiti'],
+    ['Bring one real problem as a final-year project','Open structured apprenticeship places for students','Consider an employer AI training pledge','Join an AI consortium with universities']]}];
+
+let role=store.get('kai-role',null),done=store.get('kai-done',{});
+function you(){const body=()=>{const r=RO.find(x=>x.id===role);let h=`<h2>${L==='ms'?'Apa maknanya untuk anda':'What it means for you'}</h2><p class="lede">${L==='ms'?'Pilih peranan anda di UM. Disimpan pada peranti ini sahaja.':'Pick your role at UM. Saved on this device only.'}</p><div class="chips">${RO.map(x=>`<button class="chip" data-r="${x.id}" aria-pressed="${x.id===role}">${esc(t(x.n))}</button>`).join('')}</div>`;
+ if(r){const st=t(r.s),d=done[r.id]||[],n=d.filter(Boolean).length;
+  h+=`<div class="two"><div><span class="k">${L==='ms'?'Langkah semester ini (idea praktikal)':'Steps this semester (practical ideas)'}</span><div class="bar"><i style="width:${n/st.length*100}%"></i></div><p class="hint">${n}/${st.length} ${L==='ms'?'selesai':'done'}</p>${st.map((s,i)=>`<label class="chk${d[i]?' done':''}"><input type="checkbox" data-k="${i}" ${d[i]?'checked':''}><span>${esc(s)}</span></label>`).join('')}<button class="btn ghost" id="copy" style="margin-top:14px">${L==='ms'?'Salin pelan saya':'Copy my plan'}</button></div>
+  <div><span class="k">${L==='ms'?'Tindakan pelan yang berkaitan':'Plan actions that concern you'}</span>${r.b.map(id=>{const [a,x]=byId(id);return x?actRow(a,x):''}).join('')}</div></div>`}
+ return h};
+ openM(L==='ms'?'Untuk anda':'For you',body());
+ const re=()=>{$('#mB').innerHTML=body();bind()};
+ const bind=()=>{$$('#mB [data-r]').forEach(b=>b.onclick=()=>{S.tap();role=b.dataset.r;store.set('kai-role',role);re()});
+  $$('#mB [data-k]').forEach(c=>c.onchange=()=>{const a=done[role]||[];a[+c.dataset.k]=c.checked;done[role]=a;store.set('kai-done',done);const st=t(RO.find(x=>x.id===role).s);if(c.checked)a.filter(Boolean).length===st.length?S.good():S.tick();re()});
+  const cp=$('#copy');if(cp)cp.onclick=()=>{S.tap();const r=RO.find(x=>x.id===role),d=done[role]||[];const txt=`${t(r.n)} | Kampus AI 2030 (UM)\n`+t(r.s).map((s,i)=>`${d[i]?'[x]':'[ ]'} ${s}`).join('\n')+`\n${PDF()}`;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(L==='ms'?'Pelan disalin':'Plan copied'),()=>toast(L==='ms'?'Tidak dapat menyalin di sini':'Could not copy here'))}};
+ bind()}
+
+const Q=[
+[['Kementerian manakah peneraju E3, bahagian tentang pendidikan tinggi?','Which ministry leads E3, the higher education section?'],[['Kementerian Pendidikan','Ministry of Education'],['Kementerian Pendidikan Tinggi','Ministry of Higher Education'],['Kementerian Digital','Ministry of Digital']],1,['KPT menerajui E3. Bahagian sekolah (E4) diterajui Kementerian Pendidikan.','MOHE leads E3. The schools section (E4) is led by the Ministry of Education.'],'e3'],
+[['Apakah matlamat jangka panjang I5 untuk pendidikan tinggi?','What is the long-term aim of I5 for higher education?'],[['Menjadi contoh serantau bagi pendidikan tinggi berasaskan AI','Become the regional example for AI-powered higher education'],['Komputer riba untuk setiap pelajar','A laptop for every student'],['Semua kuliah dalam talian','All lectures online']],0,['I5 mahu Malaysia menjadi rujukan serantau.','I5 wants Malaysia to be the regional reference.'],'i5'],
+[['Fasa pertama I5 bermula dengan kursus apa?','The first I5 phase starts with which courses?'],[['Bahasa','Languages'],['Seni','Arts'],['STEM','STEM']],2,['Alat bantu AI bermula dengan kursus STEM.','AI helper tools start with STEM courses.'],'i5'],
+[['Apakah yang ditawarkan makmal AI maya kebangsaan?','What does the national virtual AI lab offer?'],[['Biasiswa penuh','Full scholarships'],['Kuasa pengkomputeran, set data dan ruang ujian','Computing power, datasets and test spaces'],['Asrama pelajar','Student hostels']],1,['Ia sumber bersama untuk pengajaran dan eksperimen.','It is a shared resource for teaching and experiments.'],'e3'],
+[['Laluan akreditasi pantas untuk kursus AI berpandukan standard siapa?','The fast accreditation route for AI courses follows whose standards?'],[['MQA','MQA'],['SPM','SPM'],['UNESCO','UNESCO']],0,['Standard AI MQA.','MQA\'s AI standards.'],'e3'],
+[['Apa yang berlaku kepada pejabat pemindahan teknologi universiti di bawah E6?','What happens to university technology transfer offices under E6?'],[['Ditutup','Closed down'],['Disatukan sebagai perkhidmatan sehenti kebangsaan','Joined into a national one-stop service'],['Diswastakan','Privatised']],1,['Untuk memudahkan lesen dan syarikat terbitan.','To make licences and spin-offs easier.'],'e6'],
+[['Penerima fellowship AI perlu menyediakan apa?','What must AI fellowship holders prepare?'],[['Pelan impak','An impact plan'],['Ijazah kedoktoran sedia ada','An existing PhD'],['Rumah di luar negara','A home abroad']],0,['Mereka perlu menunjukkan cara mereka akan menyumbang semula.','They must show how they will give back.'],'e1'],
+[['Berapakah sasaran pekerjaan baharu yang dikaitkan dengan AI menjelang 2030?','What is the target for new AI-linked jobs by 2030?'],[['Sehingga 30,000','Up to 30,000'],['Sehingga 300,000','Up to 300,000'],['Sehingga 3 juta','Up to 3 million']],1,['Sasaran nasional ialah sehingga 300,000 pekerjaan.','The national target is up to 300,000 jobs.'],14]];
+
+let qi=0,score=0,picked=null,best=store.get('kai-best',0);
+function quizBody(){if(qi>=Q.length){if(score>best){best=score;store.set('kai-best',best)}
+  return `<div class="big">${score}/${Q.length}</div><p style="margin-top:10px">${score===Q.length?(L==='ms'?'Sempurna. Anda sedia untuk kampus AI.':'Perfect. You are ready for the AI campus.'):(L==='ms'?'Bagus. Teroka tempat di kampus dan cuba lagi.':'Good. Explore the campus and try again.')}</p><p class="hint">${L==='ms'?'Skor terbaik':'Best score'}: ${best}/${Q.length}</p><button class="btn" id="again">${L==='ms'?'Cuba lagi':'Try again'}</button>`}
+ const q=Q[qi],ans=picked!==null,qa=typeof q[4]==='string'?A.find(x=>x.id===q[4]):null,qs=qa?src(qa,qa.p):`<a class="src" href="${pg(q[4])}" target="_blank" rel="noopener">${L==='ms'?'Sumber asal: hlm.':'Original source: p.'} ${q[4]} ↗</a>`;
+ return `<p class="hint">${L==='ms'?'Soalan':'Question'} ${qi+1}/${Q.length} · ${L==='ms'?'Skor':'Score'} ${score}</p><div class="bar"><i style="width:${(qi+(ans?1:0))/Q.length*100}%"></i></div><h2 style="margin:14px 0 6px;font-size:24px">${esc(t(q[0]))}</h2>
+ ${q[1].map((o,i)=>`<button class="opt${ans&&i===q[2]?' ok':ans&&i===picked?' no':''}" data-o="${i}" ${ans?'disabled':''}>${esc(t(o))}</button>`).join('')}
+ ${ans?`<p class="hint" style="font-size:15px">${esc(t(q[3]))} ${qs}</p><button class="btn" id="nq">${qi+1<Q.length?(L==='ms'?'Seterusnya':'Next'):(L==='ms'?'Lihat keputusan':'See result')} →</button>`:''}`}
+function quiz(){openM(L==='ms'?'Kuiz':'Quiz',quizBody());bindQ()}
+function bindQ(){const re=()=>{$('#mB').innerHTML=quizBody();bindQ()};
+ $$('#mB .opt').forEach(b=>b.onclick=()=>{if(picked!==null)return;picked=+b.dataset.o;if(picked===Q[qi][2]){score++;S.good()}else S.bad();re();const n=$('#nq');if(n)n.focus()});
+ const n=$('#nq');if(n)n.onclick=()=>{S.tap();qi++;picked=null;re()};const a=$('#again');if(a)a.onclick=()=>{S.tap();qi=0;score=0;picked=null;re()}}
+
+function about(){const ms=L==='ms';openM(ms?'Tentang':'About',`<h2>${ms?'Tentang app ini':'About this app'}</h2>
+ <p class="lede">${ms?'Kampus AI 2030 ialah projek pembelajaran bebas yang membayangkan Universiti Malaya selepas pelan AI negara dilaksanakan. Ia bukan terbitan rasmi UM, Kementerian Digital atau AI Malaysia.':'Kampus AI 2030 is an independent learning project that imagines Universiti Malaya once the national AI plan is in place. It is not an official publication of UM, the Ministry of Digital or AI Malaysia.'}</p>
+ <h3 style="margin:18px 0 6px">${ms?'Hak cipta dan cara app ini menghormatinya':'Copyright and how this app respects it'}</h3>
+ <p>${ms?'Dokumen Pelan Tindakan AI Kebangsaan 2026–2030 ialah hak cipta Kementerian Digital Malaysia (2026). Hak cipta terpelihara.':'The National AI Action Plan 2026–2030 is copyright of the Ministry of Digital Malaysia (2026). All rights reserved.'}</p>
+ <ul class="ul">${(ms?['Tiada teks, grafik, rajah atau imej daripada dokumen disalin ke dalam app ini.','Semua huraian ditulis semula dengan ayat sendiri dan disesuaikan dengan konteks UM. Ia ialah tafsiran, bukan kenyataan rasmi.','Ilustrasi kampus dilukis khas untuk app ini.','Setiap bahagian dan tindakan memaut ke halaman asal dalam dokumen rasmi supaya pembaca boleh menyemak sendiri.','Rujuk dokumen rasmi untuk sebarang keputusan, permohonan atau petikan.']:['No text, graphics, diagrams or images from the document are copied into this app.','Every description is written in our own words and adapted to the UM context. It is an interpretation, not an official statement.','The campus illustration was drawn for this app.','Every section and action links to its page in the official document so readers can check for themselves.','Use the official document for any decision, application or citation.']).map(x=>`<li>${x}</li>`).join('')}</ul>
+ <h3 style="margin:18px 0 6px">${ms?'Sumber asal':'Original source'}</h3>
+ <p><a href="${SRC.ms}" target="_blank" rel="noopener">Negara AI 2030: Pelan Tindakan AI Kebangsaan 2026–2030 (BM, PDF) ↗</a><br><a href="${SRC.en}" target="_blank" rel="noopener">AI Nation 2030: National AI Action Plan 2026–2030 (EN, PDF) ↗</a><br><a href="https://ai.gov.my/" target="_blank" rel="noopener">ai.gov.my ↗</a></p>
+ <p class="hint">${ms?'Unit UM disebut secara umum (contohnya Pusat Kerjaya atau pejabat pengkomersialan); nama dan peranan sebenar mungkin berbeza. Langkah dalam “Untuk anda” ialah idea praktikal yang ditulis untuk app ini. Nombor halaman ialah nombor yang tercetak pada halaman dokumen, dan pautan membuka halaman itu dalam bahasa yang anda pilih.':'UM units are named in general terms (for example the Career Centre or the commercialisation office); real names and roles may differ. Steps under “For you” are practical ideas written for this app. Page numbers are those printed on the document\'s pages, and links open that page in the language you chose.'}</p>`)}
+
+const OPEN={places,search,you,quiz,about};
+$$('.dock [data-open]').forEach(b=>b.onclick=()=>OPEN[b.dataset.open]());
+
+function lang(){document.documentElement.lang=L;
+ $$('[data-en]').forEach(el=>{if(!el.dataset.ms)el.dataset.ms=el.textContent;el.textContent=L==='en'?el.dataset.en:el.dataset.ms});
+ $('#lang').textContent=L==='ms'?'EN':'BM';$('#lang').setAttribute('aria-label',L==='ms'?'Switch to English':'Tukar ke Bahasa Melayu');$('#close').setAttribute('aria-label',L==='ms'?'Tutup':'Close');
+ $('#scT').textContent=L==='ms'?'Ilustrasi kampus universiti tahun 2030':'Illustration of a university campus in 2030';sndBtn();pins()}
+$('#lang').onclick=()=>{L=L==='ms'?'en':'ms';try{localStorage.setItem('kai-lang',L)}catch(e){}S.tap();lang();if($('#modal').classList.contains('open'))closeM()};
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').classList.add('show')});
+$('#inst').onclick=async()=>{if(!dp)return;S.tap();dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('#inst').classList.remove('show')};
+addEventListener('appinstalled',()=>{S.good();toast(L==='ms'?'App dipasang':'App installed')});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}
+scene();lang();
+// tengahkan panorama pada skrin sempit
+const st=$('#stage');requestAnimationFrame(()=>{st.scrollLeft=(st.scrollWidth-st.clientWidth)*.45});
+}
+</script>
+</body>
+</html>

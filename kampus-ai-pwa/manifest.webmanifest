@@ -1,0 +1,30 @@
+{
+  "name": "Kampus AI 2030 – Universiti Malaya dan Pelan AI Kebangsaan",
+  "short_name": "Kampus AI",
+  "description": "Gambaran tidak rasmi Universiti Malaya selepas Pelan Tindakan AI Kebangsaan 2026–2030: sasaran, apa, siapa dan bagaimana, dengan pautan ke sumber asal.",
+  "lang": "ms",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#f7f6f2",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
