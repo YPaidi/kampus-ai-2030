@@ -1,5 +1,5 @@
 /* Kampus AI 2030 — service worker: simpan fail untuk kegunaan luar talian */
-const CACHE = 'kampus-ai-v4';
+const CACHE = 'kampus-ai-v9';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
